@@ -379,6 +379,14 @@
     .mobile-nav .m-btn.active { color: var(--accent); background: rgba(56,189,248,0.12); }
     .mobile-nav svg { width: 18px; height: 18px; }
 
+    /* More Menu Drawer (Mobile & Tablet) */
+    .more-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
     /* Modal / Receipt / Toast */
     .modal-backdrop {
       position: fixed;
@@ -807,8 +815,12 @@
           </div>
 
           <div class="card">
-            <div class="card-header"><div class="card-title">สถานะฐานข้อมูล (Database Health)</div></div>
-            <div id="dbHealthBox" style="font-size:0.86rem; display:flex; flex-direction:column; gap:6px;"></div>
+          <div class="card-header"><div class="card-title">Quick Amount (POS)</div></div>
+          <p class="card-muted" style="margin-bottom:10px;">กำหนดปุ่มลัดจำนวนเงิน (บาท) คั่นด้วยเครื่องหมายจุลภาค</p>
+          <div class="form-group">
+            <input class="input" id="setQuickAmounts" type="text" placeholder="1,5,10,20,50,100,500,1000" />
+          </div>
+          <button class="btn btn-sm" type="button" id="btnSaveQuickAmounts">บันทึกปุ่มลัด</button>
           </div>
         </div>
       </section>
@@ -1378,15 +1390,41 @@
             <span>${item.label}</span>
           </button>
         `).join('');
-        mNav.innerHTML = NAV_ITEMS.slice(0, 5).concat([NAV_ITEMS[7], NAV_ITEMS[8]]).map(item => `
+        // Mobile primary buttons + MORE menu button for compact navigation
+        const primaryIds = ['dashboard', 'pos', 'calendar', 'history'];
+        const primaryItems = NAV_ITEMS.filter(i => primaryIds.includes(i.id));
+        mNav.innerHTML = primaryItems.map(item => `
           <button class="m-btn ${item.id === 'dashboard' ? 'active' : ''}" data-page="${item.id}" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
             <span>${item.label.split(' ')[0]}</span>
           </button>
-        `).join('');
+        `).join('') + `
+          <button class="m-btn" id="btnMoreMenu" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            <span>More</span>
+          </button>
+        `;
         document.querySelectorAll('[data-page]').forEach(btn => {
           btn.addEventListener('click', () => this.navigate(btn.dataset.page));
         });
+        document.getElementById('btnMoreMenu').addEventListener('click', () => this.openMoreMenu());
+      },
+      openMoreMenu() {
+        const moreItems = NAV_ITEMS.filter(i => !['dashboard', 'pos', 'calendar', 'history'].includes(i.id));
+        this.openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3>เมนูเพิ่มเติม (More Menu)</h3>
+            <button class="btn btn-sm" type="button" onclick="App.closeModal()">ปิด</button>
+          </div>
+          <div class="more-menu-grid">
+            ${moreItems.map(item => `
+              <button class="btn" type="button" style="justify-content:flex-start;" onclick="App.navigate('${item.id}'); App.closeModal();">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+                <span>${item.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        `);
       },
       navigate(pageId) {
         this.currentPage = pageId;
@@ -1630,7 +1668,12 @@
             <td><strong>${Util.formatBaht(t.amountSatang)}</strong></td>
             <td><span class="badge ${t.status === 'ACTIVE' ? 'badge-success' : 'badge-danger'}">${t.status}</span></td>
             <td>
-              ${t.status === 'ACTIVE' ? `<button class="btn btn-sm" type="button" onclick="App.openCancelModal('${t.id}')">ยกเลิก</button>` : '-'}
+              ${t.status === 'ACTIVE' ? `
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-sm" type="button" onclick="App.openEditModal('${t.id}')">แก้ไข</button>
+                  <button class="btn btn-sm" type="button" onclick="App.openCancelModal('${t.id}')">ยกเลิก</button>
+                </div>
+              ` : '-'}
             </td>
           </tr>
         `).join('') : '<tr><td colspan="6" class="card-muted">ไม่พบรายการ</td></tr>';
@@ -1643,22 +1686,17 @@
         document.getElementById('setPlan').value = State.settings.plan;
         document.getElementById('setStartDate').value = State.settings.startDate;
         document.getElementById('setTheme').value = State.settings.theme;
+        document.getElementById('setQuickAmounts').value = (State.settings.quickAmounts || []).join(',');
 
-        const holEntries = Object.entries(State.customHolidays);
-        document.getElementById('customHolidaysList').innerHTML = holEntries.length ? holEntries.map(([d, n]) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border:1px solid var(--border); border-radius:8px;">
-            <span><strong>${d}</strong> — ${Util.escapeHTML(n)}</span>
-            <button class="btn btn-sm" type="button" onclick="App.removeHoliday('${d}')">ลบ</button>
-          </div>
-        `).join('') : '<div class="card-muted">ยังไม่มีวันหยุดกำหนดเอง</div>';
-
-        document.getElementById('dbHealthBox').innerHTML = `
-          <div>Database Name: <strong>${DBManager.name}</strong></div>
-          <div>Transactions Stored: <strong>${State.transactions.length}</strong></div>
-          <div>Audit Logs Stored: <strong>${State.auditLogs.length}</strong></div>
-          <div>Real Savings Total: <strong>${Util.formatBaht(SavingsEngine.getRealBalanceSatang())}</strong></div>
-          <div>Status: <span class="badge badge-success">Healthy / Offline Ready</span></div>
-        `;
+        const holEntries = Object.entries(State.customHolidays).sort((a, b) => a[0].localeCompare(b[0]));
+        document.getElementById('customHolidaysList').innerHTML = holEntries.length
+          ? holEntries.map(([date, name]) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg-input); font-size:0.82rem;">
+              <span><strong>${date}</strong> — ${Util.escapeHTML(name)}</span>
+              <button class="btn btn-sm" type="button" onclick="App.removeHoliday('${date}')">ลบ</button>
+            </div>
+          `).join('')
+          : '<div class="card-muted">ยังไม่มีวันหยุดที่ผู้ใช้กำหนดเอง</div>';
       },
       openModal(html) {
         document.getElementById('modalBox').innerHTML = html;
@@ -1669,19 +1707,67 @@
       },
       showReceipt(tx) {
         this.openModal(`
-          <div style="text-align:center; margin-bottom:14px;">
-            <div class="badge badge-success" style="margin-bottom:8px;">บันทึกสำเร็จ (COMMITTED)</div>
-            <h3>ใบเสร็จดิจิทัล</h3>
-            <div class="card-muted">${tx.id}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>ใบเสร็จดิจิทัล (Digital Receipt)</h3>
+            <span class="badge badge-success">COMMITTED</span>
           </div>
-          <div style="border-top:1px dashed var(--border-strong); border-bottom:1px dashed var(--border-strong); padding:12px 0; margin-bottom:14px; font-size:0.9rem; display:flex; flex-direction:column; gap:6px;">
-            <div style="display:flex; justify-content:space-between;"><span>วันที่ออม</span><strong>${tx.date}</strong></div>
-            <div style="display:flex; justify-content:space-between;"><span>หมวดหมู่</span><strong>${Util.escapeHTML(tx.category)}</strong></div>
-            <div style="display:flex; justify-content:space-between;"><span>รายละเอียด</span><strong>${Util.escapeHTML(tx.detail)}</strong></div>
-            <div style="display:flex; justify-content:space-between; font-size:1.1rem; margin-top:6px;"><span>จำนวนเงิน</span><strong style="color:var(--accent);">${Util.formatBaht(tx.amountSatang)}</strong></div>
+          <div style="padding:14px; border-radius:12px; border:1px solid var(--border); background:var(--bg-input); display:flex; flex-direction:column; gap:8px; font-size:0.88rem;">
+            <div style="display:flex; justify-content:space-between;"><span class="card-muted">Transaction ID</span><code>${tx.id}</code></div>
+            <div style="display:flex; justify-content:space-between;"><span class="card-muted">วันที่ออม</span><strong>${tx.date}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span class="card-muted">จำนวนเงิน</span><strong style="color:var(--success); font-size:1.1rem;">${Util.formatBaht(tx.amountSatang)}</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span class="card-muted">หมวดหมู่</span><span>${Util.escapeHTML(tx.category)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span class="card-muted">รายละเอียด</span><span>${Util.escapeHTML(tx.detail)}</span></div>
+            ${tx.note ? `<div style="display:flex; justify-content:space-between;"><span class="card-muted">หมายเหตุ</span><span>${Util.escapeHTML(tx.note)}</span></div>` : ''}
+            <div style="display:flex; justify-content:space-between;"><span class="card-muted">เวลาบันทึก</span><span>${Util.formatDateTimeTH(tx.createdAt)}</span></div>
           </div>
-          <button class="btn btn-primary btn-block" type="button" onclick="App.closeModal()">ปิดใบเสร็จ</button>
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <button class="btn btn-primary btn-block" type="button" onclick="App.closeModal()">ปิดใบเสร็จ</button>
+          </div>
         `);
+      },
+      openEditModal(id) {
+        const tx = State.transactions.find(t => t.id === id);
+        if (!tx) return;
+        this.openModal(`
+          <h3 style="margin-bottom:10px;">แก้ไขธุรกรรม</h3>
+          <div class="card-muted" style="margin-bottom:12px;"><code>${tx.id}</code></div>
+          <div class="form-group">
+            <label class="form-label" for="editAmount">จำนวนเงิน (บาท)</label>
+            <input class="input" id="editAmount" type="number" step="0.01" min="0.01" value="${(tx.amountSatang / 100).toFixed(2)}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editDate">วันที่ออม</label>
+            <input class="input" id="editDate" type="date" value="${tx.date}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editDetail">รายละเอียด</label>
+            <input class="input" id="editDetail" type="text" value="${Util.escapeHTML(tx.detail || '')}" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editNote">หมายเหตุ</label>
+            <textarea class="textarea" id="editNote">${Util.escapeHTML(tx.note || '')}</textarea>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:12px;">
+            <button class="btn" style="flex:1;" type="button" onclick="App.closeModal()">ปิด</button>
+            <button class="btn btn-primary" style="flex:1;" type="button" id="btnConfirmEdit">บันทึกการแก้ไข</button>
+          </div>
+        `);
+        document.getElementById('btnConfirmEdit').onclick = async () => {
+          try {
+            const amountSatang = Math.round(Number(document.getElementById('editAmount').value || 0) * 100);
+            await SavingsEngine.updateTransaction(id, {
+              amountSatang,
+              category: tx.category,
+              detail: document.getElementById('editDetail').value.trim(),
+              note: document.getElementById('editNote').value.trim(),
+              date: document.getElementById('editDate').value || tx.date
+            });
+            this.closeModal();
+            Util.toast('แก้ไขธุรกรรมและบันทึก Audit Log สำเร็จ', 'success');
+          } catch (err) {
+            Util.toast(err.message, 'danger');
+          }
+        };
       },
       openCancelModal(id) {
         this.openModal(`
@@ -1753,6 +1839,19 @@
           ]);
           await this.reloadData();
           Util.toast('บันทึกการตั้งค่าแล้ว', 'success');
+        });
+
+        document.getElementById('btnSaveQuickAmounts').addEventListener('click', async () => {
+          const raw = document.getElementById('setQuickAmounts').value;
+          const nums = raw.split(',').map(x => Number(x.trim())).filter(n => Number.isFinite(n) && n > 0);
+          if (!nums.length) return Util.toast('กรุณาระบุตัวเลขที่ถูกต้องอย่างน้อย 1 ค่า', 'danger');
+          State.settings.quickAmounts = nums;
+          await DBManager.putAtomic([
+            { store: 'settings', value: { key: 'main', value: State.settings } },
+            { store: 'audit_logs', value: { id: Util.genId('AUD'), timestamp: Util.nowISO(), action: 'UPDATE_QUICK_AMOUNTS', detail: nums.join(', ') } }
+          ]);
+          this.renderQuickButtons();
+          Util.toast('บันทึกปุ่มลัด Quick Amount แล้ว', 'success');
         });
 
         document.getElementById('btnAddHoliday').addEventListener('click', async () => {
