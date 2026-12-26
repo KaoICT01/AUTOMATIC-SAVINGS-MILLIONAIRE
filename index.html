@@ -1959,6 +1959,26 @@ const App = {
     this.renderSettings(document.getElementById("page-root"));
   },
 
+  async switchPlan(planId) {
+    try {
+      const startDate = Utils.bangkokDate();
+      const newPlan = await LadderEngine.generatePlanSchedule(planId, startDate);
+      await DBManager.put("savings_plans", newPlan);
+      await DBManager.logAudit("SWITCH_PLAN", "savings_plans", "ACTIVE_PLAN", `เปลี่ยนเป็นแผน ${planId}`);
+      UI.toast(`เปลี่ยนเป็น ${newPlan.planName} เรียบร้อยแล้ว`, "success");
+      this.renderSettings(document.getElementById("page-root"));
+    } catch (e) {
+      UI.toast(e.message, "error");
+    }
+  },
+
+  async setTheme(themeId) {
+    document.body.setAttribute("data-theme", themeId);
+    await DBManager.setSetting("theme", themeId);
+    UI.toast(`เปลี่ยนธีมเป็น ${themeId} เรียบร้อยแล้ว`, "success");
+    this.renderSettings(document.getElementById("page-root"));
+  },
+
   async toggleWinterTheme(enabled) {
     document.body.setAttribute("data-winter", enabled ? "true" : "false");
     await DBManager.setSetting("winterTheme", enabled);
