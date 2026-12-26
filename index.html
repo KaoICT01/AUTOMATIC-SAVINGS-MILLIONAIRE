@@ -1825,17 +1825,32 @@ const App = {
   /* ---------- PAGE 08: SAVINGS HISTORY ---------- */
   async renderHistory(root) {
     const txs = await SavingsEngine.getAllTransactions();
+    const q = (this.historySearch || "").trim().toLowerCase();
+    const cat = this.historyCategory || "ALL";
+    const filtered = txs.filter(t => {
+      const matchCat = cat === "ALL" || t.category === cat;
+      const matchQ = !q || [t.id, t.date, t.category, t.detail, t.note].some(v => String(v || "").toLowerCase().includes(q));
+      return matchCat && matchQ;
+    });
+    const categories = ["ALL", ...new Set(txs.map(t => t.category).filter(Boolean))];
+
     root.innerHTML = `
       <div class="card">
         <div class="card-title">
-          <span>ประวัติธุรกรรม (${txs.length} รายการ)</span>
+          <span>ประวัติธุรกรรม (${filtered.length}/${txs.length} รายการ)</span>
           <button class="btn btn-sm" onclick="BackupEngine.exportCSV()">CSV Export</button>
+        </div>
+        <div class="grid-2 mb-2">
+          <input class="input" placeholder="ค้นหา ID / วันที่ / รายละเอียด / หมายเหตุ" value="${Utils.esc(this.historySearch || "")}" oninput="App.historySearch=this.value;App.renderHistory(document.getElementById('page-root'))">
+          <select class="select" onchange="App.historyCategory=this.value;App.renderHistory(document.getElementById('page-root'))">
+            ${categories.map(c => `<option value="${Utils.esc(c)}" ${c === cat ? "selected" : ""}>${c === "ALL" ? "ทุกหมวดหมู่" : Utils.esc(c)}</option>`).join("")}
+          </select>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>วันที่</th><th>จำนวน (บาท)</th><th>หมวดหมู่</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
             <tbody>
-              ${txs.length === 0 ? `<tr><td colspan="5" class="text-muted">ยังไม่มีรายการธุรกรรม</td></tr>` : txs.map(t => `
+              ${filtered.length === 0 ? `<tr><td colspan="5" class="text-muted">ไม่พบรายการธุรกรรม</td></tr>` : filtered.map(t => `
                 <tr>
                   <td>${t.date}<br><span class="text-muted">${t.time}</span></td>
                   <td><strong>฿${Utils.formatTHB(t.amountSatang)}</strong></td>
@@ -1866,6 +1881,7 @@ const App = {
     const theme = await DBManager.getSetting("theme", "midnight-aurora");
     const winter = await DBManager.getSetting("winterTheme", false);
     const plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+    const holidays = (await DBManager.getAll("holiday_calendar")).sort((a, b) => a.date.localeCompare(b.date));
     const themes = [
       ["midnight-aurora", "Midnight Aurora"],
       ["pure-silver", "Pure Silver"],
@@ -1897,6 +1913,24 @@ const App = {
       </div>
 
       <div class="card">
+        <div class="card-title">ปฏิทินวันหยุดไทย (เพิ่ม/จัดการภายในเครื่อง ไม่มี API ภายนอก)</div>
+        <div class="grid-3 mb-2">
+          <input class="input" type="date" id="hol-date">
+          <input class="input" id="hol-name" placeholder="ชื่อวันหยุด">
+          <button class="btn btn-primary" onclick="App.addHoliday()">เพิ่มวันหยุด</button>
+        </div>
+        <div class="text-sm text-muted mb-2">วันหยุดทั้งหมด: ${holidays.length} วัน (หากเพิ่ม/ลบ กรุณาเลือกแผนใหม่เพื่อคำนวณตาราง 365 วันใหม่)</div>
+        <div style="max-height:200px;overflow-y:auto;">
+          ${holidays.map(h => `
+            <div class="list-item">
+              <div class="text-sm"><strong>${h.date}</strong> (${Utils.toBuddhistYear(h.date)}) — ${Utils.esc(h.name)}<div class="text-muted">${Utils.esc(h.source || "ผู้ใช้กำหนดเอง")}</div></div>
+              ${h.custom ? `<button class="btn btn-sm btn-danger" onclick="App.removeHoliday('${h.date}')">ลบ</button>` : `<span class="badge">DEFAULT</span>`}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">สำรองและกู้คืนข้อมูล (Local Backup & Restore)</div>
         <div class="row">
           <button class="btn btn-primary" onclick="BackupEngine.exportJSON()">สำรองข้อมูล JSON</button>
@@ -1910,19 +1944,18 @@ const App = {
     `;
   },
 
-  async switchPlan(planId) {
-    try {
-      const plan = await LadderEngine.generatePlanSchedule(planId, Utils.bangkokDate());
-      await DBManager.put("savings_plans", plan);
-      await DBManager.logAudit("SWITCH_PLAN", "savings_plans", "ACTIVE_PLAN", `เปลี่ยนเป็น ${plan.planName}`);
-      UI.toast(`เปลี่ยนเป็น ${plan.planName} เรียบร้อย`, "success");
-      this.renderSettings(document.getElementById("page-root"));
-    } catch (e) { UI.toast(e.message, "error"); }
+  async addHoliday() {
+    const date = document.getElementById("hol-date").value;
+    const name = document.getElementById("hol-name").value.trim();
+    if (!date || !name) { UI.toast("กรุณาระบุวันที่และชื่อวันหยุด", "error"); return; }
+    await DBManager.put("holiday_calendar", { date, name, source: "ผู้ใช้กำหนดเอง", custom: true });
+    UI.toast("เพิ่มวันหยุดเรียบร้อยแล้ว", "success");
+    this.renderSettings(document.getElementById("page-root"));
   },
 
-  async setTheme(id) {
-    document.body.setAttribute("data-theme", id);
-    await DBManager.setSetting("theme", id);
+  async removeHoliday(date) {
+    await DBManager.delete("holiday_calendar", date);
+    UI.toast("ลบวันหยุดเรียบร้อยแล้ว", "success");
     this.renderSettings(document.getElementById("page-root"));
   },
 
