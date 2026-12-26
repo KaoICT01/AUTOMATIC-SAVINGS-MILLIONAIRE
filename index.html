@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>Automatic Savings Millionaire</title>
+  <style>
+    /* =====================================================================
+       THEME SYSTEM — 6 CORE THEMES + WINTER/CHRISTMAS OVERLAY (STATIC ONLY)
+       Zero moving animations, zero floating elements, zero transforms.
+       ===================================================================== */
+    :root, [data-theme="midnight-aurora"] {
+      --bg-base: #0b1120;
+      --bg-surface: rgba(17, 24, 39, 0.88);
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --bg-elevated: rgba(51, 65, 85, 0.65);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-text: #0f172a;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --gradient-bg: radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.12), transparent 40%), radial-gradient(circle at 90% 90%, rgba(129, 140, 248, 0.12), transparent 40%), #0b1120;
+    }
+
+    [data-theme="pure-silver"] {
+      --bg-base: #f1f5f9;
+      --bg-surface: rgba(255, 255, 255, 0.92);
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-elevated: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #334155;
+      --accent-secondary: #64748b;
+      --accent-text: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: rgba(15, 23, 42, 0.12);
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+      --gradient-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    [data-theme="electric-blue"] {
+      --bg-base: #0a192f;
+      --bg-surface: rgba(13, 33, 63, 0.92);
+      --bg-card: rgba(20, 46, 86, 0.78);
+      --bg-elevated: rgba(30, 64, 118, 0.65);
+      --text-primary: #f0f9ff;
+      --text-secondary: #93c5fd;
+      --text-muted: #60a5fa;
+      --accent: #3b82f6;
+      --accent-secondary: #06b6d4;
+      --accent-text: #ffffff;
+      --success: #10b981;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --border: rgba(59, 130, 246, 0.28);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --gradient-bg: radial-gradient(circle at 80% 10%, rgba(6, 182, 212, 0.16), transparent 45%), #0a192f;
+    }
+
+    [data-theme="royal-violet"] {
+      --bg-base: #130b24;
+      --bg-surface: rgba(28, 17, 50, 0.92);
+      --bg-card: rgba(42, 26, 74, 0.78);
+      --bg-elevated: rgba(59, 38, 102, 0.65);
+      --text-primary: #faf5ff;
+      --text-secondary: #d8b4fe;
+      --text-muted: #a855f7;
+      --accent: #c084fc;
+      --accent-secondary: #f472b6;
+      --accent-text: #130b24;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #fb7185;
+      --border: rgba(192, 132, 252, 0.22);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.42);
+      --gradient-bg: radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.16), transparent 45%), #130b24;
+    }
+
+    [data-theme="luxury-gold"] {
+      --bg-base: #12100b;
+      --bg-surface: rgba(26, 23, 17, 0.94);
+      --bg-card: rgba(38, 33, 23, 0.82);
+      --bg-elevated: rgba(56, 48, 33, 0.72);
+      --text-primary: #fefce8;
+      --text-secondary: #fde68a;
+      --text-muted: #ca8a04;
+      --accent: #eab308;
+      --accent-secondary: #d97706;
+      --accent-text: #12100b;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(234, 179, 8, 0.26);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      --gradient-bg: radial-gradient(circle at 80% 0%, rgba(234, 179, 8, 0.12), transparent 45%), #12100b;
+    }
+
+    [data-theme="soft-mint"] {
+      --bg-base: #ecfdf5;
+      --bg-surface: rgba(255, 255, 255, 0.94);
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-elevated: #d1fae5;
+      --text-primary: #064e3b;
+      --text-secondary: #047857;
+      --text-muted: #059669;
+      --accent: #059669;
+      --accent-secondary: #0d9488;
+      --accent-text: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --border: rgba(5, 150, 105, 0.18);
+      --shadow: 0 2px 12px rgba(6, 78, 59, 0.08);
+      --gradient-bg: linear-gradient(135deg, #ecfdf5 0%, #ccfbf1 100%);
+    }
+
+    /* Static Winter & Christmas Overlay */
+    [data-winter="true"] .winter-banner {
+      display: flex;
+      background: linear-gradient(90deg, #991b1b, #14532d);
+      color: #fef2f2;
+      border: 1px solid rgba(254, 202, 202, 0.35);
+    }
+    [data-winter="true"] .card {
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+    .winter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--gradient-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .nav-btn:hover:not(.active) {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 76px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .pill.ok { border-color: rgba(16, 185, 129, 0.45); color: var(--success); }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--warning); }
+    .pill.err { border-color: rgba(239, 68, 68, 0.45); color: var(--danger); }
+
+    .content {
+      padding: 16px;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .stat-label { font-size: 11.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px; }
+    .stat-value { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; word-break: break-word; }
+    .stat-value.lg { font-size: 32px; color: var(--accent); }
+    .stat-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      border-radius: 999px;
+    }
+
+    /* Buttons (Minimum 44x44px touch target) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+    .btn-success { background: var(--success); color: #ffffff; border-color: transparent; }
+    .btn-danger { background: var(--danger); color: #ffffff; border-color: transparent; }
+    .btn-warning { background: var(--warning); color: #111827; border-color: transparent; }
+    .btn-sm { min-height: 44px; padding: 0 10px; font-size: 12px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    /* Inputs & Forms */
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+    .textarea { min-height: 70px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+
+    /* Saving POS 2.2 */
+    .pos-wrapper { max-width: 480px; margin: 0 auto; }
+    .pos-display {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .pos-display-label { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+    .pos-amount { font-size: 36px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .numpad .btn { font-size: 20px; min-height: 54px; background: var(--bg-surface); }
+
+    /* Calendar Grid */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-head { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-secondary); padding: 6px 2px; }
+    .cal-cell {
+      min-height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      font-size: 10.5px;
+    }
+    .cal-cell.COMPLETED { border-color: var(--success); background: rgba(16, 185, 129, 0.14); }
+    .cal-cell.PARTIAL { border-color: var(--warning); background: rgba(245, 158, 11, 0.14); }
+    .cal-cell.MISSED { border-color: var(--danger); background: rgba(239, 68, 68, 0.12); }
+    .cal-cell.TODAY { border: 2px solid var(--accent); }
+    .cal-cell.REST_DAY, .cal-cell.HOLIDAY { opacity: 0.6; background: var(--bg-elevated); }
+    .cal-day-num { font-weight: 700; font-size: 11px; }
+    .cal-amt { font-size: 9.5px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Lists & Tables */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-surface);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--text-secondary); font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .badge.active, .badge.ok { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .badge.cancelled, .badge.err { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+    .badge.warn { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      z-index: 30;
+      padding: 4px 4px env(safe-area-inset-bottom);
+      overflow-x: auto;
+    }
+    .bottom-nav-inner { display: flex; justify-content: space-around; min-width: 100%; gap: 2px; }
+    .bnav-btn {
+      flex: 1;
+      min-width: 56px;
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+
+    /* Modal / Message Box */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Toast / Inline Alert */
+    .toast-container {
+      position: fixed;
+      top: 64px;
+      right: 16px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      box-shadow: var(--shadow);
+    }
+    .toast.success { border-left-color: var(--success); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.warning { border-left-color: var(--warning); }
+
+    /* SVG Bar Chart */
+    .chart-svg { width: 100%; height: 180px; display: block; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .bottom-nav { display: block; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .stat-value.lg { font-size: 26px; }
+      .content { padding: 12px; }
+    }
+    .hidden { display: none !important; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mb-2 { margin-bottom: 8px; }
+    .text-sm { font-size: 12px; }
+    .text-muted { color: var(--text-secondary); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body data-theme="midnight-aurora" data-winter="false">
+
+<div class="app-shell">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div>
+        <div class="brand-text">AUTOMATIC SAVINGS</div>
+        <div class="brand-sub">Millionaire Edition</div>
+      </div>
+    </div>
+    <nav id="sidebar-nav"></nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="status-pills">
+        <span class="pill ok" id="db-status-pill" title="Database Status">DB: INIT</span>
+        <span class="pill" id="offline-pill" title="Network Mode">LOCAL</span>
+        <button class="btn btn-sm" id="btn-notifications" aria-label="Notifications" onclick="App.openNotifications()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="notif-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Static Winter & Christmas Banner -->
+      <div class="winter-banner" id="winter-banner">
+        <span>Winter &amp; Christmas Season Theme Active (Static Mode)</span>
+        <button class="btn btn-sm" onclick="App.toggleWinterTheme(false)">ปิดธีมฤดูหนาว</button>
+      </div>
+
+      <!-- Maintenance Banner -->
+      <div id="maintenance-banner" class="card hidden" style="border-color: var(--warning);">
+        <div class="row between">
+          <div>
+            <strong>โหมดปิดปรับปรุงระบบ (Maintenance Mode)</strong>
+            <div class="text-sm text-muted" id="maintenance-message"></div>
+          </div>
+          <span class="badge warn">READ-ONLY</span>
+        </div>
+      </div>
+
+      <!-- Recovery Mode View (Shown only if DB fails) -->
+      <section id="recovery-panel" class="card hidden" style="border-color: var(--danger);">
+        <div class="card-title">
+          <span style="color: var(--danger);">DATABASE RECOVERY MODE</span>
+          <span class="badge err" id="rec-status">ERROR</span>
+        </div>
+        <div class="grid-2 text-sm mb-2" id="rec-details"></div>
+        <div class="row mt-2">
+          <button class="btn btn-primary" onclick="RecoveryEngine.retryConnection()">RETRY CONNECTION</button>
+          <button class="btn" onclick="RecoveryEngine.scanDatabase()">SCAN DATABASE</button>
+          <button class="btn" onclick="RecoveryEngine.checkSchema()">CHECK SCHEMA</button>
+          <button class="btn" onclick="RecoveryEngine.checkObjectStores()">CHECK OBJECT STORES</button>
+          <button class="btn btn-warning" onclick="RecoveryEngine.safeMigration()">SAFE MIGRATION</button>
+          <button class="btn" onclick="RecoveryEngine.verifyData()">VERIFY DATA</button>
+          <button class="btn btn-success" onclick="RecoveryEngine.exportRecoveryBackup()">EXPORT RECOVERY BACKUP</button>
+          <button class="btn" onclick="RecoveryEngine.recheckDatabase()">RECHECK DATABASE</button>
+        </div>
+        <pre id="rec-log" class="mono text-sm mt-3" style="background:var(--bg-surface);padding:10px;border-radius:8px;overflow:auto;max-height:180px;"></pre>
+      </section>
+
+      <!-- Dynamic Page Container -->
+      <div id="page-root"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner" id="bottom-nav"></div>
+</nav>
+
+<!-- Reusable Modal -->
+<div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="card-title">
+      <span id="modal-title">Info</span>
+      <button class="btn btn-sm" onclick="UI.closeModal()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+   PART 01: UTILITIES & CONSTANTS (Asia/Bangkok Timezone, Integer Satang)
+   ============================================================================ */
+const DB_NAME = "AutomaticSavingsMillionaireDB";
+const DB_VERSION = 1;
+const SCHEMA_VERSION = 1;
+const REQUIRED_STORES = [
+  "savings_transactions", "savings_goals", "savings_plans", "daily_progress",
+  "monthly_missions", "mission_history", "user_rank", "achievement",
+  "monthly_reports", "ai_insights", "notifications", "app_settings",
+  "audit_logs", "backup_history", "system_logs", "system_errors",
+  "maintenance_schedule", "holiday_calendar", "database_metadata"
+];
+
+const PLANS = {
+  A: { id: "A", name: "PLAN A — 100K SAVINGS CHALLENGE", targetSatang: 10000000, days: 365 },
+  B: { id: "B", name: "PLAN B — MILLIONAIRE SAVINGS CHALLENGE", targetSatang: 100000000, days: 365 }
+};
+
+const RANKS = [
+  { id: 1, name: "STARTER SAVER", minExp: 0 },
+  { id: 2, name: "BRONZE SAVER", minExp: 200 },
+  { id: 3, name: "SILVER SAVER", minExp: 600 },
+  { id: 4, name: "GOLD SAVER", minExp: 1200 },
+  { id: 5, name: "PLATINUM SAVER", minExp: 2200 },
+  { id: 6, name: "DIAMOND SAVER", minExp: 3600 },
+  { id: 7, name: "MILLIONAIRE MASTER", minExp: 5500 }
+];
+
+const DEFAULT_THAI_HOLIDAYS = [
+  { date: "2026-01-01", name: "วันขึ้นปีใหม่", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-03-03", name: "วันมาฆบูชา", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-04-06", name: "วันจักรี", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-04-13", name: "วันสงกรานต์", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-04-14", name: "วันสงกรานต์", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-04-15", name: "วันสงกรานต์", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-05-01", name: "วันแรงงานแห่งชาติ", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-05-04", name: "วันฉัตรมงคล", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-06-03", name: "วันเฉลิมพระชนมพรรษาพระราชินี", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-07-28", name: "วันเฉลิมพระชนมพรรษา ร.10", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-08-12", name: "วันแม่แห่งชาติ", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-10-13", name: "วันนวมินทรมหาราช", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-10-23", name: "วันปิยมหาราช", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-12-05", name: "วันพ่อแห่งชาติ", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-12-10", name: "วันรัฐธรรมนูญ", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" },
+  { date: "2026-12-31", name: "วันสิ้นปี", source: "ปฏิทินภายในเครื่อง (โปรดตรวจสอบ)" }
+];
+
+const Utils = {
+  bangkokDate(dateObj = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(dateObj);
+    const get = (t) => parts.find(p => p.type === t).value;
+    return `${get("year")}-${get("month")}-${get("day")}`;
+  },
+  bangkokTime(dateObj = new Date()) {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(dateObj);
+  },
+  addDays(isoDate, days) {
+    const d = new Date(isoDate + "T00:00:00+07:00");
+    d.setUTCDate(d.getUTCDate() + days);
+    return this.bangkokDate(d);
+  },
+  dayOfWeek(isoDate) {
+    const d = new Date(isoDate + "T12:00:00+07:00");
+    return new Date(d.getTime() + 7 * 3600000).getUTCDay();
+  },
+  formatTHB(satang) {
+    const s = Math.round(Number(satang) || 0);
+    const abs = Math.abs(s);
+    const baht = Math.floor(abs / 100);
+    const rem = abs % 100;
+    const sign = s < 0 ? "-" : "";
+    return `${sign}${baht.toLocaleString("en-US")}.${String(rem).padStart(2, "0")}`;
+  },
+  genId(prefix = "ID") {
+    const rnd = crypto.getRandomValues(new Uint32Array(2));
+    return `${prefix}-${Date.now()}-${rnd[0].toString(36)}${rnd[1].toString(36)}`;
+  },
+  esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  },
+  toBuddhistYear(isoDate) {
+    const [y, m, d] = isoDate.split("-");
+    return `${d}/${m}/${Number(y) + 543}`;
+  }
+};
+
+/* ============================================================================
+   PART 02: CENTRAL DATABASE MANAGER (IndexedDB + 19 Object Stores)
+   ============================================================================ */
+const DBManager = {
+  db: null,
+  status: "INITIALIZING",
+  lastError: null,
+  lastAccess: null,
+
+  async init() {
+    if (this.db) return this.db;
+    if (!("indexedDB" in window)) {
+      this.status = "ERROR";
+      this.lastError = { code: "IDB_UNAVAILABLE", message: "เบราว์เซอร์ไม่รองรับ IndexedDB" };
+      throw this.lastError;
+    }
+    return new Promise((resolve, reject) => {
+      let req;
+      try {
+        req = indexedDB.open(DB_NAME, DB_VERSION);
+      } catch (err) {
+        this.status = "ERROR";
+        this.lastError = { code: "OPEN_FAILED", message: err.message };
+        return reject(this.lastError);
+      }
+
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        this.ensureStores(db);
+      };
+
+      req.onblocked = () => {
+        this.status = "CONNECTION BLOCKED";
+        this.lastError = { code: "BLOCKED", message: "กรุณาปิดแท็บอื่นของแอปพลิเคชันแล้วลองใหม่" };
+        UI.updateDBStatus();
+      };
+
+      req.onerror = (e) => {
+        this.status = "ERROR";
+        this.lastError = { code: e.target.error?.name || "DB_ERROR", message: e.target.error?.message || "เปิดฐานข้อมูลไม่สำเร็จ" };
+        UI.updateDBStatus();
+        reject(this.lastError);
+      };
+
+      req.onsuccess = (e) => {
+        this.db = e.target.result;
+        this.db.onversionchange = () => {
+          this.db.close();
+          this.db = null;
+          this.status = "WARNING";
+          UI.toast("ตรวจพบการอัปเดตเวอร์ชันฐานข้อมูล กรุณารีเฟรชหน้าเว็บ", "warning");
+        };
+        this.status = "HEALTHY";
+        this.lastAccess = new Date().toISOString();
+        this.lastError = null;
+        UI.updateDBStatus();
+        resolve(this.db);
+      };
+    });
+  },
+
+  ensureStores(db) {
+    const defs = {
+      savings_transactions: { keyPath: "id", indexes: [["date", "date"], ["status", "status"], ["category", "category"]] },
+      savings_goals: { keyPath: "id" },
+      savings_plans: { keyPath: "id" },
+      daily_progress: { keyPath: "date" },
+      monthly_missions: { keyPath: "id", indexes: [["month", "month"]] },
+      mission_history: { keyPath: "id", indexes: [["date", "date"]] },
+      user_rank: { keyPath: "id" },
+      achievement: { keyPath: "id" },
+      monthly_reports: { keyPath: "id", indexes: [["month", "month"]] },
+      ai_insights: { keyPath: "id", indexes: [["date", "date"]] },
+      notifications: { keyPath: "id", indexes: [["read", "read"], ["date", "date"]] },
+      app_settings: { keyPath: "key" },
+      audit_logs: { keyPath: "id", indexes: [["timestamp", "timestamp"], ["entityId", "entityId"]] },
+      backup_history: { keyPath: "id" },
+      system_logs: { keyPath: "id" },
+      system_errors: { keyPath: "id" },
+      maintenance_schedule: { keyPath: "id" },
+      holiday_calendar: { keyPath: "date" },
+      database_metadata: { keyPath: "key" }
+    };
+    for (const [name, cfg] of Object.entries(defs)) {
+      if (!db.objectStoreNames.contains(name)) {
+        const store = db.createObjectStore(name, { keyPath: cfg.keyPath });
+        if (cfg.indexes) {
+          for (const [idxName, field] of cfg.indexes) {
+            store.createIndex(idxName, field, { unique: false });
+          }
+        }
+      }
+    }
+  },
+
+  async tx(storeNames, mode, fn) {
+    const db = await this.init();
+    return new Promise((resolve, reject) => {
+      try {
+        const t = db.transaction(storeNames, mode);
+        let result;
+        t.oncomplete = () => { this.lastAccess = new Date().toISOString(); resolve(result); };
+        t.onerror = () => reject(t.error || new Error("Transaction failed"));
+        t.onabort = () => reject(t.error || new Error("Transaction aborted"));
+        const res = fn(t);
+        if (res && typeof res.then === "function") {
+          res.then(v => { result = v; }).catch(err => { try { t.abort(); } catch(_){} reject(err); });
+        } else {
+          result = res;
+        }
+      } catch (err) {
+        reject(err);
+      }
+    });
+  },
+
+  async getAll(storeName) {
+    const db = await this.init();
+    return new Promise((resolve, reject) => {
+      const req = db.transaction(storeName, "readonly").objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async get(storeName, key) {
+    const db = await this.init();
+    return new Promise((resolve, reject) => {
+      const req = db.transaction(storeName, "readonly").objectStore(storeName).get(key);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async put(storeName, value) {
+    const db = await this.init();
+    return new Promise((resolve, reject) => {
+      const req = db.transaction(storeName, "readwrite").objectStore(storeName).put(value);
+      req.onsuccess = () => resolve(value);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async delete(storeName, key) {
+    const db = await this.init();
+    return new Promise((resolve, reject) => {
+      const req = db.transaction(storeName, "readwrite").objectStore(storeName).delete(key);
+      req.onsuccess = () => resolve(true);
+      req.onerror = () => reject(req.error);
+    });
+  },
+
+  async getSetting(key, fallback = null) {
+    const row = await this.get("app_settings", key);
+    return row ? row.value : fallback;
+  },
+
+  async setSetting(key, value) {
+    return this.put("app_settings", { key, value, updatedAt: new Date().toISOString() });
+  },
+
+  async logAudit(action, entityType, entityId, details) {
+    try {
+      await this.put("audit_logs", {
+        id: Utils.genId("AUD"),
+        action, entityType, entityId, details,
+        timestamp: new Date().toISOString()
+      });
+    } catch (_) {}
+  },
+
+  async logError(code, message) {
+    try {
+      await this.put("system_errors", {
+        id: Utils.genId("ERR"), code, message, timestamp: new Date().toISOString()
+      });
+    } catch (_) {}
+  }
+};
+
+/* ============================================================================
+   PART 03: DATABASE RECOVERY ENGINE
+   ============================================================================ */
+const RecoveryEngine = {
+  log(msg) {
+    const el = document.getElementById("rec-log");
+    if (el) el.textContent += `[${Utils.bangkokTime()}] ${msg}\n`;
+  },
+  showPanel() {
+    document.getElementById("recovery-panel").classList.remove("hidden");
+    const status = document.getElementById("rec-status");
+    if (status) status.textContent = DBManager.status;
+    const det = document.getElementById("rec-details");
+    if (det) {
+      det.innerHTML = `
+        <div><strong>Database:</strong> ${DB_NAME}</div>
+        <div><strong>Version:</strong> ${DB_VERSION} (Schema ${SCHEMA_VERSION})</div>
+        <div><strong>Status:</strong> ${DBManager.status}</div>
+        <div><strong>Last Access:</strong> ${DBManager.lastAccess || "-"}</div>
+        <div><strong>Error Code:</strong> ${DBManager.lastError?.code || "-"}</div>
+        <div><strong>Description:</strong> ${Utils.esc(DBManager.lastError?.message || "-")}</div>
+      `;
+    }
+  },
+  async retryConnection() {
+    this.log("กำลังลองเชื่อมต่อฐานข้อมูลใหม่...");
+    try {
+      DBManager.db = null;
+      await DBManager.init();
+      this.log("เชื่อมต่อสำเร็จ! สถานะ: " + DBManager.status);
+      document.getElementById("recovery-panel").classList.add("hidden");
+      await App.boot();
+    } catch (e) { this.log("ล้มเหลว: " + (e.message || e)); }
+  },
+  async scanDatabase() {
+    this.log("กำลังตรวจสอบฐานข้อมูลที่มีอยู่...");
+    if (indexedDB.databases) {
+      const dbs = await indexedDB.databases();
+      const mine = dbs.filter(d => d.name === DB_NAME);
+      this.log(`พบฐานข้อมูลของโปรเจกต์: ${JSON.stringify(mine)}`);
+    } else {
+      this.log("เบราว์เซอร์ไม่รองรับ indexedDB.databases() — ตรวจสอบโดยการเปิดแบบ Safe Read");
+      await this.checkObjectStores();
+    }
+  },
+  async checkSchema() {
+    await this.checkObjectStores();
+  },
+  async checkObjectStores() {
+    try {
+      const db = await DBManager.init();
+      const existing = Array.from(db.objectStoreNames);
+      const missing = REQUIRED_STORES.filter(s => !existing.includes(s));
+      this.log(`Object Stores ที่มี: ${existing.length}/${REQUIRED_STORES.length} | ขาด: ${missing.length ? missing.join(", ") : "ไม่มี"}`);
+    } catch (e) { this.log("ตรวจสอบไม่สำเร็จ: " + e.message); }
+  },
+  async safeMigration() {
+    this.log("Safe Migration: ไม่มีการลบฐานข้อมูลเดิม");
+    await this.checkObjectStores();
+    await this.verifyData();
+  },
+  async verifyData() {
+    try {
+      const txs = await DBManager.getAll("savings_transactions");
+      const active = txs.filter(t => t.status === "ACTIVE");
+      const total = active.reduce((s, t) => s + (Number(t.amountSatang) || 0), 0);
+      this.log(`ตรวจสอบข้อมูลสำเร็จ: ทั้งหมด ${txs.length} รายการ | ACTIVE ${active.length} | ยอดออมจริง ฿${Utils.formatTHB(total)}`);
+    } catch (e) { this.log("ตรวจสอบข้อมูลล้มเหลว: " + e.message); }
+  },
+  async exportRecoveryBackup() {
+    await BackupEngine.exportJSON();
+    this.log("ส่งออกไฟล์ Recovery Backup สำเร็จ");
+  },
+  async recheckDatabase() {
+    await this.retryConnection();
+  }
+};
+
+/* ============================================================================
+   PART 04: HOLIDAY, LADDER & CALENDAR ENGINE (Integer Satang, Largest Remainder)
+   ============================================================================ */
+const HolidayEngine = {
+  async ensureDefaults() {
+    const existing = await DBManager.getAll("holiday_calendar");
+    if (existing.length === 0) {
+      for (const h of DEFAULT_THAI_HOLIDAYS) {
+        await DBManager.put("holiday_calendar", { ...h, custom: false });
+      }
+    }
+  },
+  async getMap() {
+    const list = await DBManager.getAll("holiday_calendar");
+    const map = {};
+    list.forEach(h => { map[h.date] = h; });
+    return map;
+  }
+};
+
+const LadderEngine = {
+  async generatePlanSchedule(planId, startDate) {
+    const plan = PLANS[planId] || PLANS.A;
+    const holidayMap = await HolidayEngine.getMap();
+    const days = [];
+
+    for (let i = 0; i < plan.days; i++) {
+      const date = Utils.addDays(startDate, i);
+      const dow = Utils.dayOfWeek(date);
+      const holiday = holidayMap[date];
+      let dayType = "ELIGIBLE";
+      if (dow === 0 || dow === 6) dayType = "REST_DAY";
+      else if (holiday) dayType = "HOLIDAY";
+
+      days.push({
+        dayIndex: i + 1, date, dayType,
+        holidayName: holiday ? holiday.name : null,
+        targetSatang: 0
+      });
+    }
+
+    const eligible = days.filter(d => d.dayType === "ELIGIBLE");
+    if (eligible.length < 1) throw new Error("จำนวนวันออมที่มีสิทธิ์ต้องไม่น้อยกว่า 1 วัน");
+
+    // First eligible saving day = 100 satang (1 THB)
+    eligible[0].targetSatang = 100;
+    const remainingTarget = plan.targetSatang - 100;
+    const n = eligible.length - 1;
+
+    if (n > 0) {
+      // Weighted ladder increasing linearly: weight(k) = k for k = 1..n
+      const weightSum = (n * (n + 1)) / 2;
+      const raw = [];
+      let allocated = 0;
+      for (let k = 1; k <= n; k++) {
+        const exact = (remainingTarget * k) / weightSum;
+        const floorVal = Math.floor(exact);
+        raw.push({ idx: k, floorVal, rem: exact - floorVal });
+        allocated += floorVal;
+      }
+      // Largest Remainder Method to guarantee exact integer satang sum
+      let leftover = remainingTarget - allocated;
+      raw.sort((a, b) => b.rem - a.rem);
+      for (let i = 0; i < leftover; i++) raw[i].floorVal += 1;
+      for (const item of raw) eligible[item.idx].targetSatang = item.floorVal;
+    }
+
+    // Mathematical Integrity Checks
+    const sum = days.reduce((s, d) => s + d.targetSatang, 0);
+    if (days.length !== 365 || eligible[0].targetSatang !== 100 || sum !== plan.targetSatang) {
+      throw new Error(`Plan Integrity Failed: days=${days.length}, first=${eligible[0].targetSatang}, sum=${sum}`);
+    }
+
+    return {
+      id: "ACTIVE_PLAN",
+      planId: plan.id,
+      planName: plan.name,
+      targetSatang: plan.targetSatang,
+      startDate,
+      endDate: Utils.addDays(startDate, 364),
+      eligibleDays: eligible.length,
+      schedule: days,
+      updatedAt: new Date().toISOString()
+    };
+  },
+
+  getStage(dayIndex) {
+    if (dayIndex <= 30) return "BEGINNER";
+    if (dayIndex <= 90) return "CONSISTENT SAVER";
+    if (dayIndex <= 180) return "SMART SAVER";
+    if (dayIndex <= 270) return "ADVANCED SAVER";
+    return "MILLIONAIRE MASTER";
+  }
+};
+
+/* ============================================================================
+   PART 05: SAVINGS ENGINE (Real Money Only, Integer Satang)
+   ============================================================================ */
+const SavingsEngine = {
+  async getAllTransactions() {
+    const list = await DBManager.getAll("savings_transactions");
+    return list.sort((a, b) => (b.date + b.time + b.createdAt).localeCompare(a.date + a.time + a.createdAt));
+  },
+
+  async getRealBalanceSatang() {
+    const txs = await DBManager.getAll("savings_transactions");
+    return txs.filter(t => t.status === "ACTIVE").reduce((s, t) => s + (Number(t.amountSatang) || 0), 0);
+  },
+
+  async getSavedByDateMap() {
+    const txs = await DBManager.getAll("savings_transactions");
+    const map = {};
+    for (const t of txs) {
+      if (t.status !== "ACTIVE") continue;
+      map[t.date] = (map[t.date] || 0) + (Number(t.amountSatang) || 0);
+    }
+    return map;
+  },
+
+  async createTransaction({ amountSatang, category, detail, note, date }) {
+    if (App.maintenanceActive) throw new Error("ระบบอยู่ในโหมดปิดปรับปรุง ไม่สามารถบันทึกได้ชั่วคราว");
+    const amt = Math.round(Number(amountSatang));
+    if (!Number.isFinite(amt) || amt <= 0) throw new Error("จำนวนเงินต้องมากกว่า 0 บาท");
+
+    const now = new Date();
+    const txDate = date || Utils.bangkokDate(now);
+    const txTime = Utils.bangkokTime(now);
+    const txObj = {
+      id: Utils.genId("TXN"),
+      date: txDate,
+      time: txTime,
+      amountSatang: amt,
+      category: category || "ออมประจำวัน",
+      detail: detail || "Saving POS",
+      note: note || "",
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString(),
+      status: "ACTIVE"
+    };
+
+    // Atomic save + verify
+    await DBManager.put("savings_transactions", txObj);
+    const verified = await DBManager.get("savings_transactions", txObj.id);
+    if (!verified || verified.amountSatang !== amt) {
+      throw new Error("ยืนยันการบันทึกไม่สำเร็จ กรุณาลองใหม่");
+    }
+
+    await DBManager.logAudit("CREATE", "savings_transactions", txObj.id, `บันทึกเงินออม ฿${Utils.formatTHB(amt)}`);
+    await NotificationEngine.push("TRANSACTION", `บันทึกเงินออมสำเร็จ ฿${Utils.formatTHB(amt)}`, "NORMAL");
+    await MissionAndRankEngine.recalculateAll();
+    return verified;
+  },
+
+  async updateTransaction(id, { amountSatang, category, detail, note }) {
+    if (App.maintenanceActive) throw new Error("ระบบอยู่ในโหมดปิดปรับปรุง ไม่สามารถแก้ไขได้");
+    const existing = await DBManager.get("savings_transactions", id);
+    if (!existing) throw new Error("ไม่พบรายการธุรกรรม");
+    const amt = Math.round(Number(amountSatang));
+    if (!Number.isFinite(amt) || amt <= 0) throw new Error("จำนวนเงินไม่ถูกต้อง");
+
+    const updated = {
+      ...existing, amountSatang: amt, category, detail, note,
+      updatedAt: new Date().toISOString()
+    };
+    await DBManager.put("savings_transactions", updated);
+    await DBManager.logAudit("UPDATE", "savings_transactions", id, `แก้ไขเป็น ฿${Utils.formatTHB(amt)}`);
+    await MissionAndRankEngine.recalculateAll();
+    return updated;
+  },
+
+  async cancelTransaction(id) {
+    if (App.maintenanceActive) throw new Error("ระบบอยู่ในโหมดปิดปรับปรุง");
+    const existing = await DBManager.get("savings_transactions", id);
+    if (!existing) throw new Error("ไม่พบรายการธุรกรรม");
+    existing.status = "CANCELLED";
+    existing.updatedAt = new Date().toISOString();
+    await DBManager.put("savings_transactions", existing);
+    await DBManager.logAudit("CANCEL", "savings_transactions", id, `ยกเลิกรายการ ฿${Utils.formatTHB(existing.amountSatang)}`);
+    await MissionAndRankEngine.recalculateAll();
+    return existing;
+  }
+};
+
+/* ============================================================================
+   PART 06: MISSION, RANK, LOCAL AI & NOTIFICATION ENGINES
+   ============================================================================ */
+const MissionAndRankEngine = {
+  async recalculateAll() {
+    const txs = (await DBManager.getAll("savings_transactions")).filter(t => t.status === "ACTIVE");
+    const uniqueDays = [...new Set(txs.map(t => t.date))].sort();
+    const today = Utils.bangkokDate();
+    const curMonth = today.slice(0, 7);
+    const monthTxs = txs.filter(t => t.date.startsWith(curMonth));
+    const monthDays = [...new Set(monthTxs.map(t => t.date))];
+    const monthTotal = monthTxs.reduce((s, t) => s + t.amountSatang, 0);
+
+    const missions = [
+      { id: `${curMonth}-DAILY`, name: "DAILY SAVER", desc: "ออมอย่างน้อย 1 รายการในเดือนนี้", target: 1, current: monthDays.length, exp: 50, type: "CALENDAR" },
+      { id: `${curMonth}-7D`, name: "7 DAYS CHALLENGE", desc: "ออมให้ครบ 7 วันในเดือนนี้", target: 7, current: monthDays.length, exp: 150, type: "CALENDAR" },
+      { id: `${curMonth}-15D`, name: "15 DAYS CHALLENGE", desc: "ออมให้ครบ 15 วันในเดือนนี้", target: 15, current: monthDays.length, exp: 300, type: "CALENDAR" },
+      { id: `${curMonth}-TARGET`, name: "MONTHLY SAVING TARGET", desc: "ออมรวม 1,000 บาทในเดือนนี้", target: 100000, current: monthTotal, exp: 250, type: "AMOUNT" },
+      { id: `${curMonth}-BOOST`, name: "SAVING BOOSTER", desc: "ออมอย่างน้อย 10 รายการ", target: 10, current: monthTxs.length, exp: 200, type: "COUNT" },
+      { id: `${curMonth}-PERFECT`, name: "PERFECT MONTH", desc: "ออมครบ 20 วันในเดือนนี้", target: 20, current: monthDays.length, exp: 500, type: "CALENDAR" }
+    ];
+
+    let totalExp = uniqueDays.length * 20;
+    for (const m of missions) {
+      m.month = curMonth;
+      m.completed = m.current >= m.target;
+      if (m.completed) totalExp += m.exp;
+      await DBManager.put("monthly_missions", m);
+    }
+
+    let rank = RANKS[0];
+    for (const r of RANKS) {
+      if (totalExp >= r.minExp) rank = r;
+    }
+
+    const rankState = { id: "CURRENT_RANK", exp: totalExp, rank, updatedAt: new Date().toISOString() };
+    await DBManager.put("user_rank", rankState);
+    return { missions, rankState };
+  }
+};
+
+const NotificationEngine = {
+  async push(type, message, priority = "NORMAL") {
+    try {
+      await DBManager.put("notifications", {
+        id: Utils.genId("NTF"), date: Utils.bangkokDate(),
+        type, message, priority, read: false, createdAt: new Date().toISOString()
+      });
+      await UI.updateNotifBadge();
+    } catch (_) {}
+  },
+  async markAllRead() {
+    const all = await DBManager.getAll("notifications");
+    for (const n of all) {
+      if (!n.read) { n.read = true; await DBManager.put("notifications", n); }
+    }
+    await UI.updateNotifBadge();
+  }
+};
+
+const LocalAIEngine = {
+  async analyze() {
+    const plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+    const balance = await SavingsEngine.getRealBalanceSatang();
+    const txs = (await DBManager.getAll("savings_transactions")).filter(t => t.status === "ACTIVE");
+    const today = Utils.bangkokDate();
+    const savedMap = await SavingsEngine.getSavedByDateMap();
+    const todaySaved = savedMap[today] || 0;
+    const todayEntry = plan ? plan.schedule.find(d => d.date === today) : null;
+    const todayTarget = todayEntry ? todayEntry.targetSatang : 0;
+
+    if (txs.length === 0) {
+      return {
+        status: "เริ่มต้นการออม",
+        greeting: "สวัสดีครับ ยังไม่พบข้อมูลธุรกรรมในฐานข้อมูล เริ่มต้นออมวันแรกได้ที่หน้า Saving POS",
+        consistency: "ข้อมูลยังไม่เพียงพอสำหรับการคำนวณความสม่ำเสมอ",
+        risk: "ยังไม่มีความเสี่ยง เนื่องจากยังไม่เริ่มบันทึก",
+        recommendation: todayTarget > 0 ? `เป้าหมายวันนี้คือ ฿${Utils.formatTHB(todayTarget)}` : "เลือกแผน 100K หรือ 1M เพื่อเริ่มคำนวณเป้าหมาย"
+      };
+    }
+
+    const uniqueDays = new Set(txs.map(t => t.date)).size;
+    const avg = Math.round(balance / Math.max(uniqueDays, 1));
+    const pct = plan ? ((balance / plan.targetSatang) * 100).toFixed(2) : "0.00";
+    const behind = todayTarget > 0 && todaySaved < todayTarget;
+
+    return {
+      status: behind ? "ควรเร่งการออมวันนี้" : "อยู่ในเกณฑ์ดี",
+      greeting: `คุณมีเงินออมจริงทั้งหมด ฿${Utils.formatTHB(balance)} (${pct}% ของเป้าหมาย)`,
+      consistency: `ออมแล้วทั้งหมด ${uniqueDays} วัน เฉลี่ย ฿${Utils.formatTHB(avg)} ต่อวันที่มีการออม`,
+      risk: behind ? `วันนี้ยังขาดอีก ฿${Utils.formatTHB(todayTarget - todaySaved)} จากเป้าหมาย ฿${Utils.formatTHB(todayTarget)}` : "ไม่พบความเสี่ยงในวันนี้",
+      recommendation: behind ? "แนะนำบันทึกเพิ่มเติมผ่าน Saving POS เพื่อรักษาความต่อเนื่อง" : "รักษาวินัยการออมต่อไป ยอดเงินออมจริงจะเติบโตอย่างมั่นคง"
+    };
+  },
+
+  speak(text) {
+    if (!("speechSynthesis" in window)) {
+      UI.toast("เบราว์เซอร์ไม่รองรับ Text-to-Speech", "warning");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "th-TH";
+    window.speechSynthesis.speak(u);
+  }
+};
+
+/* ============================================================================
+   PART 07: BACKUP, RESTORE & CSV EXPORT
+   ============================================================================ */
+const BackupEngine = {
+  async exportJSON() {
+    const data = {};
+    for (const store of REQUIRED_STORES) {
+      try { data[store] = await DBManager.getAll(store); } catch (_) { data[store] = []; }
+    }
+    const payload = { app: "AUTOMATIC_SAVINGS_MILLIONAIRE", schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), data };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `asm-backup-${Utils.bangkokDate()}.json`;
+    a.click();
+    await DBManager.put("backup_history", { id: Utils.genId("BKP"), exportedAt: new Date().toISOString(), txCount: data.savings_transactions.length });
+    UI.toast("ส่งออกไฟล์สำรอง JSON สำเร็จ", "success");
+  },
+
+  async importJSON(file) {
+    const text = await file.text();
+    let parsed;
+    try { parsed = JSON.parse(text); } catch (_) { throw new Error("ไฟล์ไม่ใช่ JSON ที่ถูกต้อง"); }
+    if (!parsed || !parsed.data || !Array.isArray(parsed.data.savings_transactions)) {
+      throw new Error("โครงสร้างไฟล์สำรองไม่ถูกต้อง");
+    }
+    const txCount = parsed.data.savings_transactions.length;
+    const sum = parsed.data.savings_transactions.filter(t => t.status === "ACTIVE").reduce((s, t) => s + (Number(t.amountSatang) || 0), 0);
+    UI.openModal("ยืนยันการกู้คืนข้อมูล (Restore Preview)", `
+      <div class="text-sm mb-2">พบข้อมูลธุรกรรม <strong>${txCount}</strong> รายการ (ยอด ACTIVE: <strong>฿${Utils.formatTHB(sum)}</strong>)</div>
+      <div class="text-sm text-muted mb-2">ระบบจะบันทึกทับเฉพาะคีย์ที่ตรงกัน และไม่ลบฐานข้อมูลเดิม</div>
+      <div class="row mt-3">
+        <button class="btn btn-primary" id="confirm-restore-btn">ยืนยันกู้คืนข้อมูล</button>
+        <button class="btn" onclick="UI.closeModal()">ยกเลิก</button>
+      </div>
+    `);
+    document.getElementById("confirm-restore-btn").onclick = async () => {
+      for (const store of REQUIRED_STORES) {
+        const rows = parsed.data[store];
+        if (!Array.isArray(rows)) continue;
+        for (const r of rows) await DBManager.put(store, r);
+      }
+      await MissionAndRankEngine.recalculateAll();
+      UI.closeModal();
+      UI.toast("กู้คืนข้อมูลสำเร็จ", "success");
+      App.navigate(App.currentPage);
+    };
+  },
+
+  async exportCSV() {
+    const txs = await SavingsEngine.getAllTransactions();
+    const header = "ID,Date,Time,AmountTHB,Category,Detail,Note,Status\n";
+    const rows = txs.map(t => [
+      t.id, t.date, t.time, Utils.formatTHB(t.amountSatang).replace(/,/g, ""),
+      `"${(t.category || "").replace(/"/g, '""')}"`,
+      `"${(t.detail || "").replace(/"/g, '""')}"`,
+      `"${(t.note || "").replace(/"/g, '""')}"`,
+      t.status
+    ].join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `savings-history-${Utils.bangkokDate()}.csv`;
+    a.click();
+    UI.toast("ส่งออก CSV สำเร็จ", "success");
+  }
+};
+
+/* ============================================================================
+   PART 08: UI HELPERS & ICONS (Standard Line SVGs, Zero Emojis)
+   ============================================================================ */
+const ICONS = {
+  dashboard: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>`,
+  pos: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>`,
+  calendar: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  mission: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+  rank: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+  ai: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4Z"/></svg>`,
+  report: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+  history: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>`,
+  settings: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`
+};
+
+const NAV_ITEMS = [
+  { id: "dashboard", label: "Dashboard", short: "Home", icon: ICONS.dashboard },
+  { id: "pos", label: "Saving POS 2.2", short: "POS", icon: ICONS.pos },
+  { id: "calendar", label: "Calendar & Ladder", short: "Calendar", icon: ICONS.calendar },
+  { id: "missions", label: "Monthly Mission", short: "Mission", icon: ICONS.mission },
+  { id: "rank", label: "Saving Rank", short: "Rank", icon: ICONS.rank },
+  { id: "ai", label: "Local AI Center", short: "AI", icon: ICONS.ai },
+  { id: "reports", label: "Report & Analytics", short: "Report", icon: ICONS.report },
+  { id: "history", label: "Savings History", short: "History", icon: ICONS.history },
+  { id: "settings", label: "Settings", short: "Settings", icon: ICONS.settings }
+];
+
+const UI = {
+  toast(msg, type = "info") {
+    const c = document.getElementById("toast-container");
+    const el = document.createElement("div");
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    c.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3200);
+  },
+  openModal(title, html) {
+    document.getElementById("modal-title").textContent = title;
+    document.getElementById("modal-body").innerHTML = html;
+    document.getElementById("modal-backdrop").classList.add("open");
+  },
+  closeModal() {
+    document.getElementById("modal-backdrop").classList.remove("open");
+  },
+  updateDBStatus() {
+    const p = document.getElementById("db-status-pill");
+    if (!p) return;
+    p.textContent = `DB: ${DBManager.status}`;
+    p.className = "pill " + (DBManager.status === "HEALTHY" ? "ok" : DBManager.status === "WARNING" ? "warn" : "err");
+  },
+  async updateNotifBadge() {
+    const all = await DBManager.getAll("notifications");
+    const unread = all.filter(n => !n.read).length;
+    const el = document.getElementById("notif-count");
+    if (el) el.textContent = unread;
+  }
+};
+
+/* ============================================================================
+   PART 09: APPLICATION CONTROLLER & 9 PAGES
+   ============================================================================ */
+const App = {
+  currentPage: "dashboard",
+  posAmountStr: "0",
+  posSubmitting: false,
+  maintenanceActive: false,
+  calMonth: Utils.bangkokDate().slice(0, 7),
+
+  async boot() {
+    this.renderNav();
+    try {
+      await DBManager.init();
+      await HolidayEngine.ensureDefaults();
+
+      // Load Theme
+      const theme = await DBManager.getSetting("theme", "midnight-aurora");
+      document.body.setAttribute("data-theme", theme);
+      const winter = await DBManager.getSetting("winterTheme", false);
+      document.body.setAttribute("data-winter", winter ? "true" : "false");
+
+      // Ensure Active Plan
+      let plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+      if (!plan) {
+        plan = await LadderEngine.generatePlanSchedule("A", Utils.bangkokDate());
+        await DBManager.put("savings_plans", plan);
+      }
+
+      await MissionAndRankEngine.recalculateAll();
+      await UI.updateNotifBadge();
+      this.navigate("dashboard");
+    } catch (err) {
+      DBManager.status = "ERROR";
+      UI.updateDBStatus();
+      RecoveryEngine.showPanel();
+    }
+  },
+
+  renderNav() {
+    document.getElementById("sidebar-nav").innerHTML = NAV_ITEMS.map(item => `
+      <button class="nav-btn ${this.currentPage === item.id ? "active" : ""}" onclick="App.navigate('${item.id}')">
+        ${item.icon}<span>${item.label}</span>
+      </button>
+    `).join("");
+    document.getElementById("bottom-nav").innerHTML = NAV_ITEMS.map(item => `
+      <button class="bnav-btn ${this.currentPage === item.id ? "active" : ""}" onclick="App.navigate('${item.id}')">
+        ${item.icon}<span>${item.short}</span>
+      </button>
+    `).join("");
+  },
+
+  async navigate(pageId) {
+    this.currentPage = pageId;
+    this.renderNav();
+    const meta = NAV_ITEMS.find(n => n.id === pageId);
+    document.getElementById("page-title").textContent = meta ? meta.label : "Dashboard";
+    const root = document.getElementById("page-root");
+
+    switch (pageId) {
+      case "dashboard": return this.renderDashboard(root);
+      case "pos": return this.renderPOS(root);
+      case "calendar": return this.renderCalendar(root);
+      case "missions": return this.renderMissions(root);
+      case "rank": return this.renderRank(root);
+      case "ai": return this.renderAI(root);
+      case "reports": return this.renderReports(root);
+      case "history": return this.renderHistory(root);
+      case "settings": return this.renderSettings(root);
+    }
+  },
+
+  /* ---------- PAGE 01: DASHBOARD ---------- */
+  async renderDashboard(root) {
+    const plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+    const balance = await SavingsEngine.getRealBalanceSatang();
+    const savedMap = await SavingsEngine.getSavedByDateMap();
+    const today = Utils.bangkokDate();
+    const todaySaved = savedMap[today] || 0;
+    const todayEntry = plan.schedule.find(d => d.date === today);
+    const todayTarget = todayEntry ? todayEntry.targetSatang : 0;
+    const pct = Math.min(100, (balance / plan.targetSatang) * 100);
+    const daysPassed = Math.max(0, Math.min(365, plan.schedule.findIndex(d => d.date === today) + 1));
+    const daysRemaining = Math.max(0, 365 - daysPassed);
+    const rankState = (await DBManager.get("user_rank", "CURRENT_RANK")) || { exp: 0, rank: RANKS[0] };
+    const ai = await LocalAIEngine.analyze();
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div class="stat-label">ยอดเงินออมจริง (Real Savings Balance)</div>
+            <div class="stat-value lg">฿${Utils.formatTHB(balance)}</div>
+            <div class="stat-sub">${Utils.esc(plan.planName)} | เป้าหมาย ฿${Utils.formatTHB(plan.targetSatang)}</div>
+          </div>
+          <button class="btn btn-primary" onclick="App.navigate('pos')">บันทึกเงินออม (POS)</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(2)}%"></div></div>
+        <div class="row between text-sm text-muted">
+          <span>ความก้าวหน้า ${pct.toFixed(2)}%</span>
+          <span>ผ่านแล้ว ${daysPassed} วัน | เหลือ ${daysRemaining} วัน</span>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="stat-label">เป้าหมายวันนี้</div>
+          <div class="stat-value">฿${Utils.formatTHB(todayTarget)}</div>
+          <div class="stat-sub">${todayEntry ? todayEntry.dayType : "OUT OF PLAN"}</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">ออมแล้ววันนี้</div>
+          <div class="stat-value" style="color:var(--success)">฿${Utils.formatTHB(todaySaved)}</div>
+          <div class="stat-sub">${today}</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">ระดับปัจจุบัน (Rank)</div>
+          <div class="stat-value" style="font-size:16px">${rankState.rank.name}</div>
+          <div class="stat-sub">EXP: ${rankState.exp} (ไม่เพิ่มเงินจริง)</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">ระดับขั้นบันได</div>
+          <div class="stat-value" style="font-size:16px">${LadderEngine.getStage(daysPassed || 1)}</div>
+          <div class="stat-sub">DAY ${daysPassed || 1} / 365</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Local AI Insight</div>
+        <div class="text-sm">${Utils.esc(ai.greeting)}</div>
+        <div class="text-sm text-muted mt-2">${Utils.esc(ai.recommendation)}</div>
+      </div>
+    `;
+  },
+
+  /* ---------- PAGE 02: SAVING POS 2.2 ---------- */
+  async renderPOS(root) {
+    const quickAmounts = await DBManager.getSetting("quickAmounts", [1, 5, 10, 20, 50, 100, 500, 1000]);
+    root.innerHTML = `
+      <div class="pos-wrapper">
+        <div class="pos-display">
+          <div class="pos-display-label">Amount (THB)</div>
+          <div class="pos-amount" id="pos-amount-display">฿${this.posAmountStr}</div>
+        </div>
+
+        <div class="quick-grid">
+          ${quickAmounts.map(a => `<button class="btn btn-sm" onclick="App.posAddQuick(${a})">+${a}</button>`).join("")}
+        </div>
+
+        <div class="numpad">
+          ${[1,2,3,4,5,6,7,8,9,".",0,"DEL"].map(k => `<button class="btn" onclick="App.posKey('${k}')">${k}</button>`).join("")}
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <label>หมวดหมู่การออม</label>
+            <select class="select" id="pos-category">
+              <option>ออมประจำวัน</option>
+              <option>ออมตามแผนขั้นบันได</option>
+              <option>ออมเพิ่มพิเศษ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>รายละเอียด</label>
+            <input class="input" id="pos-detail" value="Saving POS 2.2">
+          </div>
+          <div class="field">
+            <label>หมายเหตุ (ไม่บังคับ)</label>
+            <input class="input" id="pos-note" placeholder="ระบุหมายเหตุ">
+          </div>
+          <div class="row mt-2">
+            <button class="btn btn-primary" style="flex:2" id="pos-confirm-btn" onclick="App.posSubmit()">ยืนยันการออม</button>
+            <button class="btn btn-danger" style="flex:1" onclick="App.posClear()">ล้างค่า</button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  posKey(k) {
+    if (k === "DEL") {
+      this.posAmountStr = this.posAmountStr.length > 1 ? this.posAmountStr.slice(0, -1) : "0";
+    } else if (k === ".") {
+      if (!this.posAmountStr.includes(".")) this.posAmountStr += ".";
+    } else {
+      if (this.posAmountStr === "0") this.posAmountStr = String(k);
+      else if (this.posAmountStr.length < 10) this.posAmountStr += String(k);
+    }
+    const el = document.getElementById("pos-amount-display");
+    if (el) el.textContent = "฿" + this.posAmountStr;
+  },
+
+  posAddQuick(baht) {
+    const cur = parseFloat(this.posAmountStr) || 0;
+    this.posAmountStr = String(+(cur + baht).toFixed(2));
+    const el = document.getElementById("pos-amount-display");
+    if (el) el.textContent = "฿" + this.posAmountStr;
+  },
+
+  posClear() {
+    this.posAmountStr = "0";
+    const el = document.getElementById("pos-amount-display");
+    if (el) el.textContent = "฿0";
+  },
+
+  async posSubmit() {
+    if (this.posSubmitting) return;
+    const baht = parseFloat(this.posAmountStr);
+    if (!Number.isFinite(baht) || baht <= 0) {
+      UI.toast("กรุณาระบุจำนวนเงินที่มากกว่า 0 บาท", "error");
+      return;
+    }
+    this.posSubmitting = true;
+    const btn = document.getElementById("pos-confirm-btn");
+    if (btn) btn.disabled = true;
+    try {
+      const satang = Math.round(baht * 100);
+      const tx = await SavingsEngine.createTransaction({
+        amountSatang: satang,
+        category: document.getElementById("pos-category").value,
+        detail: document.getElementById("pos-detail").value,
+        note: document.getElementById("pos-note").value
+      });
+      this.posClear();
+      UI.toast(`บันทึกเงินออม ฿${Utils.formatTHB(tx.amountSatang)} สำเร็จ`, "success");
+      UI.openModal("ใบเสร็จดิจิทัล (Digital Receipt)", `
+        <div class="text-sm">
+          <div><strong>รหัสรายการ:</strong> <span class="mono">${tx.id}</span></div>
+          <div><strong>วันที่/เวลา:</strong> ${tx.date} ${tx.time}</div>
+          <div><strong>จำนวนเงิน:</strong> <strong style="color:var(--success)">฿${Utils.formatTHB(tx.amountSatang)}</strong></div>
+          <div><strong>หมวดหมู่:</strong> ${Utils.esc(tx.category)}</div>
+          <div><strong>รายละเอียด:</strong> ${Utils.esc(tx.detail)}</div>
+          <div><strong>สถานะ:</strong> <span class="badge active">${tx.status}</span></div>
+        </div>
+        <button class="btn btn-primary btn-block mt-3" onclick="UI.closeModal()">ตกลง</button>
+      `);
+    } catch (e) {
+      UI.toast(e.message, "error");
+    } finally {
+      this.posSubmitting = false;
+      if (btn) btn.disabled = false;
+    }
+  },
+
+  /* ---------- PAGE 03: CALENDAR & LADDER ---------- */
+  async renderCalendar(root) {
+    const plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+    const savedMap = await SavingsEngine.getSavedByDateMap();
+    const today = Utils.bangkokDate();
+    const monthDays = plan.schedule.filter(d => d.date.startsWith(this.calMonth));
+    const months = [...new Set(plan.schedule.map(d => d.date.slice(0, 7)))];
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="row between">
+          <div>
+            <strong>${Utils.esc(plan.planName)}</strong>
+            <div class="text-sm text-muted">เริ่ม ${plan.startDate} ถึง ${plan.endDate} | วันออมที่มีสิทธิ์ ${plan.eligibleDays} วัน</div>
+          </div>
+          <select class="select" style="width:auto" onchange="App.calMonth=this.value;App.renderCalendar(document.getElementById('page-root'))">
+            ${months.map(m => `<option value="${m}" ${m === this.calMonth ? "selected" : ""}>${m}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cal-grid">
+          ${["อา","จ","อ","พ","พฤ","ศ","ส"].map(d => `<div class="cal-head">${d}</div>`).join("")}
+          ${monthDays.map(d => {
+            const saved = savedMap[d.date] || 0;
+            let cls = d.dayType;
+            if (d.dayType === "ELIGIBLE") {
+              if (saved >= d.targetSatang && d.targetSatang > 0) cls = "COMPLETED";
+              else if (saved > 0) cls = "PARTIAL";
+              else if (d.date < today) cls = "MISSED";
+            }
+            if (d.date === today) cls += " TODAY";
+            return `
+              <button class="cal-cell ${cls}" onclick="App.openDayDetail('${d.date}')">
+                <div class="cal-day-num">${Number(d.date.slice(8))}</div>
+                <div class="cal-amt">${d.dayType === "ELIGIBLE" ? "฿" + Math.round(d.targetSatang/100) : (d.dayType === "HOLIDAY" ? "หยุด" : "พัก")}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  },
+
+  async openDayDetail(date) {
+    const plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+    const entry = plan.schedule.find(d => d.date === date);
+    if (!entry) return;
+    const savedMap = await SavingsEngine.getSavedByDateMap();
+    const saved = savedMap[date] || 0;
+    UI.openModal(`รายละเอียดวันที่ ${date}`, `
+      <div class="text-sm">
+        <div><strong>พ.ศ.:</strong> ${Utils.toBuddhistYear(date)}</div>
+        <div><strong>วันที่ของแผน:</strong> DAY ${entry.dayIndex} / 365</div>
+        <div><strong>ประเภทวัน:</strong> ${entry.dayType} ${entry.holidayName ? "(" + Utils.esc(entry.holidayName) + ")" : ""}</div>
+        <div><strong>เป้าหมาย:</strong> ฿${Utils.formatTHB(entry.targetSatang)}</div>
+        <div><strong>ออมจริง:</strong> ฿${Utils.formatTHB(saved)}</div>
+        <div><strong>ส่วนต่าง:</strong> ฿${Utils.formatTHB(saved - entry.targetSatang)}</div>
+      </div>
+      <div class="row mt-3">
+        <button class="btn btn-primary" onclick="UI.closeModal();App.navigate('pos')">ไปยัง Saving POS</button>
+        <button class="btn" onclick="UI.closeModal()">ปิด</button>
+      </div>
+    `);
+  },
+
+  /* ---------- PAGE 04: MONTHLY MISSION ---------- */
+  async renderMissions(root) {
+    const { missions } = await MissionAndRankEngine.recalculateAll();
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-title">ภารกิจประจำเดือน (รางวัลเป็น EXP ไม่เพิ่มเงินออมจริง)</div>
+        ${missions.map(m => `
+          <div class="list-item">
+            <div>
+              <strong>${m.name}</strong> <span class="badge ${m.completed ? "ok" : ""}">${m.completed ? "COMPLETED" : m.type}</span>
+              <div class="text-sm text-muted">${m.desc}</div>
+            </div>
+            <div class="text-sm"><strong>+${m.exp} EXP</strong></div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  },
+
+  /* ---------- PAGE 05: SAVING RANK ---------- */
+  async renderRank(root) {
+    const { rankState } = await MissionAndRankEngine.recalculateAll();
+    root.innerHTML = `
+      <div class="card">
+        <div class="stat-label">ระดับปัจจุบัน (Current Rank)</div>
+        <div class="stat-value lg">${rankState.rank.name}</div>
+        <div class="stat-sub">EXP รวม: ${rankState.exp} (Rank ไม่สามารถเพิ่มยอดเงินออมจริง)</div>
+      </div>
+      <div class="card">
+        <div class="card-title">ระดับทั้งหมด (7 Ranks)</div>
+        ${RANKS.map(r => `
+          <div class="list-item">
+            <strong>${r.name}</strong>
+            <span class="badge ${rankState.exp >= r.minExp ? "ok" : ""}">${r.minExp} EXP</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  },
+
+  /* ---------- PAGE 06: LOCAL AI INSIGHT CENTER ---------- */
+  async renderAI(root) {
+    const ai = await LocalAIEngine.analyze();
+    const summaryText = `${ai.greeting}. ${ai.consistency}. ${ai.risk}. ${ai.recommendation}`;
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>Local AI Insight Center (Offline Rules Engine)</span>
+          <button class="btn btn-sm btn-primary" onclick="LocalAIEngine.speak('${Utils.esc(summaryText)}')">อ่านออกเสียง</button>
+        </div>
+        <div class="list-item"><div><strong>สถานะ:</strong> ${ai.status}</div></div>
+        <div class="list-item"><div><strong>ภาพรวม:</strong> ${Utils.esc(ai.greeting)}</div></div>
+        <div class="list-item"><div><strong>ความสม่ำเสมอ:</strong> ${Utils.esc(ai.consistency)}</div></div>
+        <div class="list-item"><div><strong>การวิเคราะห์ความเสี่ยง:</strong> ${Utils.esc(ai.risk)}</div></div>
+        <div class="list-item"><div><strong>คำแนะนำถัดไป:</strong> ${Utils.esc(ai.recommendation)}</div></div>
+      </div>
+    `;
+  },
+
+  /* ---------- PAGE 07: REPORTS & ANALYTICS ---------- */
+  async renderReports(root) {
+    const txs = (await DBManager.getAll("savings_transactions")).filter(t => t.status === "ACTIVE");
+    const balance = txs.reduce((s, t) => s + t.amountSatang, 0);
+    const days = new Set(txs.map(t => t.date)).size;
+    const avg = days ? Math.round(balance / days) : 0;
+    const highest = txs.reduce((m, t) => Math.max(m, t.amountSatang), 0);
+
+    root.innerHTML = `
+      <div class="grid-4">
+        <div class="card"><div class="stat-label">ยอดออมรวม</div><div class="stat-value">฿${Utils.formatTHB(balance)}</div></div>
+        <div class="card"><div class="stat-label">เฉลี่ยต่อวันออม</div><div class="stat-value">฿${Utils.formatTHB(avg)}</div></div>
+        <div class="card"><div class="stat-label">จำนวนวันออม</div><div class="stat-value">${days} วัน</div></div>
+        <div class="card"><div class="stat-label">ออมสูงสุด/รายการ</div><div class="stat-value">฿${Utils.formatTHB(highest)}</div></div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <strong>ส่งออกรายงาน (CSV / JSON)</strong>
+          <div class="row">
+            <button class="btn btn-primary" onclick="BackupEngine.exportCSV()">Export CSV</button>
+            <button class="btn" onclick="BackupEngine.exportJSON()">Export JSON</button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  /* ---------- PAGE 08: SAVINGS HISTORY ---------- */
+  async renderHistory(root) {
+    const txs = await SavingsEngine.getAllTransactions();
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-title">
+          <span>ประวัติธุรกรรม (${txs.length} รายการ)</span>
+          <button class="btn btn-sm" onclick="BackupEngine.exportCSV()">CSV Export</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>วันที่</th><th>จำนวน (บาท)</th><th>หมวดหมู่</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+            <tbody>
+              ${txs.length === 0 ? `<tr><td colspan="5" class="text-muted">ยังไม่มีรายการธุรกรรม</td></tr>` : txs.map(t => `
+                <tr>
+                  <td>${t.date}<br><span class="text-muted">${t.time}</span></td>
+                  <td><strong>฿${Utils.formatTHB(t.amountSatang)}</strong></td>
+                  <td>${Utils.esc(t.category)}</td>
+                  <td><span class="badge ${t.status === "ACTIVE" ? "active" : "cancelled"}">${t.status}</span></td>
+                  <td>
+                    ${t.status === "ACTIVE" ? `<button class="btn btn-sm btn-danger" onclick="App.cancelTx('${t.id}')">ยกเลิก</button>` : "-"}
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  },
+
+  async cancelTx(id) {
+    try {
+      await SavingsEngine.cancelTransaction(id);
+      UI.toast("ยกเลิกรายการเรียบร้อย (บันทึก Audit Log แล้ว)", "success");
+      this.renderHistory(document.getElementById("page-root"));
+    } catch (e) { UI.toast(e.message, "error"); }
+  },
+
+  /* ---------- PAGE 09: SETTINGS ---------- */
+  async renderSettings(root) {
+    const theme = await DBManager.getSetting("theme", "midnight-aurora");
+    const winter = await DBManager.getSetting("winterTheme", false);
+    const plan = await DBManager.get("savings_plans", "ACTIVE_PLAN");
+    const themes = [
+      ["midnight-aurora", "Midnight Aurora"],
+      ["pure-silver", "Pure Silver"],
+      ["electric-blue", "Electric Blue"],
+      ["royal-violet", "Royal Violet"],
+      ["luxury-gold", "Luxury Gold"],
+      ["soft-mint", "Soft Mint"]
+    ];
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="card-title">เลือกแผนการออม (365 วันปฏิทิน)</div>
+        <div class="row">
+          <button class="btn ${plan.planId === "A" ? "btn-primary" : ""}" onclick="App.switchPlan('A')">PLAN A: 100,000 บาท</button>
+          <button class="btn ${plan.planId === "B" ? "btn-primary" : ""}" onclick="App.switchPlan('B')">PLAN B: 1,000,000 บาท</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">ธีมระบบ (6 Core Themes + Winter Mode)</div>
+        <div class="grid-3">
+          ${themes.map(([id, label]) => `<button class="btn ${theme === id ? "btn-primary" : ""}" onclick="App.setTheme('${id}')">${label}</button>`).join("")}
+        </div>
+        <div class="row mt-3">
+          <button class="btn ${winter ? "btn-danger" : ""}" onclick="App.toggleWinterTheme(${!winter})">
+            ${winter ? "ปิดธีม Winter & Christmas" : "เปิดธีม Winter & Christmas"}
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">สำรองและกู้คืนข้อมูล (Local Backup & Restore)</div>
+        <div class="row">
+          <button class="btn btn-primary" onclick="BackupEngine.exportJSON()">สำรองข้อมูล JSON</button>
+          <label class="btn">
+            กู้คืนข้อมูล JSON
+            <input type="file" accept=".json" style="display:none" onchange="if(this.files[0]) BackupEngine.importJSON(this.files[0]).catch(e=>UI.toast(e.message,'error'))">
+          </label>
+          <button class="btn btn-warning" onclick="RecoveryEngine.showPanel();RecoveryEngine.scanDatabase()">Database Health</button>
+        </div>
+      </div>
+    `;
+  },
+
+  async switchPlan(planId) {
+    try {
+      const plan = await LadderEngine.generatePlanSchedule(planId, Utils.bangkokDate());
+      await DBManager.put("savings_plans", plan);
+      await DBManager.logAudit("SWITCH_PLAN", "savings_plans", "ACTIVE_PLAN", `เปลี่ยนเป็น ${plan.planName}`);
+      UI.toast(`เปลี่ยนเป็น ${plan.planName} เรียบร้อย`, "success");
+      this.renderSettings(document.getElementById("page-root"));
+    } catch (e) { UI.toast(e.message, "error"); }
+  },
+
+  async setTheme(id) {
+    document.body.setAttribute("data-theme", id);
+    await DBManager.setSetting("theme", id);
+    this.renderSettings(document.getElementById("page-root"));
+  },
+
+  async toggleWinterTheme(enabled) {
+    document.body.setAttribute("data-winter", enabled ? "true" : "false");
+    await DBManager.setSetting("winterTheme", enabled);
+    if (this.currentPage === "settings") this.renderSettings(document.getElementById("page-root"));
+  },
+
+  async openNotifications() {
+    const all = (await DBManager.getAll("notifications")).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    UI.openModal("การแจ้งเตือน", `
+      <div class="mb-2"><button class="btn btn-sm" onclick="NotificationEngine.markAllRead().then(()=>UI.closeModal())">อ่านทั้งหมดแล้ว</button></div>
+      ${all.length === 0 ? `<div class="text-sm text-muted">ไม่มีการแจ้งเตือน</div>` : all.slice(0, 20).map(n => `
+        <div class="list-item"><div class="text-sm"><strong>${n.type}</strong>: ${Utils.esc(n.message)}<div class="text-muted">${n.date}</div></div></div>
+      `).join("")}
+    `);
+  }
+};
+
+window.addEventListener("DOMContentLoaded", () => { App.boot(); });
+window.addEventListener("online", () => { document.getElementById("offline-pill").textContent = "LOCAL"; });
+window.addEventListener("offline", () => { document.getElementById("offline-pill").textContent = "OFFLINE"; });
+</script>
+</body>
+</html>
