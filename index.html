@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0f1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Auto Savings" />
   <title>Automatic Savings Millionaire</title>
   <style>
     /* ============================================================
@@ -913,49 +917,90 @@
           </div>
           <div class="muted" id="storage-info" style="margin-top:12px;">กำลังตรวจสอบพื้นที่จัดเก็บ...</div>
         </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>ติดตั้งแอปและสร้างทางลัด (PWA)</span>
+            <span class="pill" id="pwa-status-pill">พร้อมใช้งาน Offline</span>
+          </div>
+          <div class="muted" style="margin-bottom:10px;">
+            ติดตั้งไว้บนหน้าจอหลักเพื่อเปิดใช้งานได้ทันทีเหมือนแอปมือถือ และทำงานได้แม้ไม่มีอินเทอร์เน็ต
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary" id="btn-pwa-install" onclick="PWAManager.promptInstall()">ติดตั้งแอป / สร้างทางลัดหน้าจอหลัก</button>
+            <button class="btn" onclick="Modal.open('pwa-guide-modal')">วิธีสร้างทางลัด (iOS / Android / PC)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Smart Data Guard & สุขภาพข้อมูล</div>
+          <div class="muted" id="data-guard-summary" style="margin-bottom:10px;">กำลังตรวจสอบความสอดคล้องของธุรกรรม...</div>
+          <button class="btn btn-block" onclick="SmartDataGuard.run(true)">ตรวจสอบความถูกต้องของฐานข้อมูล</button>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- BOTTOM NAVIGATION (5 PRIMARY + MORE) -->
+  <!-- BOTTOM NAVIGATION (5 MAIN TABS) -->
   <nav class="bottom-nav" aria-label="เมนูหลัก">
     <button class="nav-item active" data-page="dashboard" onclick="App.navigate('dashboard')">
-      <svg class="line-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>หน้าหลัก</span>
+      <svg class="line-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>หน้าแรก</span>
     </button>
     <button class="nav-item" data-page="pos" onclick="App.navigate('pos')">
-      <svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-      <span>บันทึกออม</span>
+      <svg class="line-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+      <span>ออมเงิน</span>
     </button>
     <button class="nav-item" data-page="calendar" onclick="App.navigate('calendar')">
       <svg class="line-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>ปฏิทิน</span>
     </button>
     <button class="nav-item" data-page="history" onclick="App.navigate('history')">
-      <svg class="line-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <svg class="line-icon" viewBox="0 0 24 24"><polyline points="12 8 12 12 14 14"/><circle cx="12" cy="12" r="9"/></svg>
       <span>ประวัติ</span>
     </button>
     <button class="nav-item" onclick="Modal.open('more-modal')">
-      <svg class="line-icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg class="line-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       <span>เพิ่มเติม</span>
     </button>
   </nav>
 
-  <!-- MORE MENU MODAL -->
+  <!-- MORE / OTHER MENU MODAL -->
   <div class="modal-backdrop" id="more-modal" onclick="if(event.target===this)Modal.close('more-modal')">
     <div class="modal-box">
       <div class="card-title">
-        <span>เมนูทั้งหมด</span>
+        <span>เมนูเพิ่มเติม (All Pages)</span>
         <button class="btn btn-sm" onclick="Modal.close('more-modal')">ปิด</button>
       </div>
       <div class="menu-grid">
-        <button class="btn" onclick="App.navigate('mission');Modal.close('more-modal')">ภารกิจรายเดือน</button>
-        <button class="btn" onclick="App.navigate('rank');Modal.close('more-modal')">ระดับ & EXP</button>
-        <button class="btn" onclick="App.navigate('ai');Modal.close('more-modal')">Local AI Insight</button>
-        <button class="btn" onclick="App.navigate('report');Modal.close('more-modal')">รายงาน & สถิติ</button>
-        <button class="btn" onclick="App.navigate('settings');Modal.close('more-modal')">ตั้งค่าระบบ</button>
-        <button class="btn" onclick="Modal.open('notif-modal');Modal.close('more-modal')">การแจ้งเตือน</button>
+        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('mission')">ภารกิจ (Mission)</button>
+        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('rank')">ระดับ (Rank & EXP)</button>
+        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('ai')">Local AI Insight</button>
+        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('report')">รายงาน & CSV</button>
+        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('settings')" style="grid-column: span 2;">ตั้งค่าระบบ / Backup / PWA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA SHORTCUT GUIDE MODAL -->
+  <div class="modal-backdrop" id="pwa-guide-modal" onclick="if(event.target===this)Modal.close('pwa-guide-modal')">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>วิธีสร้างทางลัดไว้บนหน้าจอหลัก</span>
+        <button class="btn btn-sm" onclick="Modal.close('pwa-guide-modal')">ปิด</button>
+      </div>
+      <div class="list-item" style="flex-direction:column; align-items:flex-start;">
+        <strong>iPhone / iPad (Safari)</strong>
+        <div class="muted">1. แตะปุ่ม "แชร์" (ไอคอนสี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่าง<br/>2. เลื่อนลงแล้วเลือก "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)<br/>3. แตะ "เพิ่ม" ที่มุมขวาบน</div>
+      </div>
+      <div class="list-item" style="flex-direction:column; align-items:flex-start;">
+        <strong>Android (Chrome)</strong>
+        <div class="muted">1. แตะปุ่ม "ติดตั้งแอป" ในหน้าตั้งค่า หรือแตะเมนู 3 จุดมุมขวาบน<br/>2. เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</div>
+      </div>
+      <div class="list-item" style="flex-direction:column; align-items:flex-start;">
+        <strong>Desktop (Chrome / Edge)</strong>
+        <div class="muted">1. คลิกไอคอน "ติดตั้ง" ด้านขวาของแถบที่อยู่ (Address Bar)<br/>2. ยืนยันเพื่อสร้างทางลัดบน Desktop</div>
       </div>
     </div>
   </div>
@@ -1776,6 +1821,7 @@
               <strong>${Utils.formatTHB(t.amountSatang)}</strong>
               <span class="pill ${t.status === 'ACTIVE' ? 'completed' : 'missed'}">${t.status}</span>
               <div class="muted">${t.date} ${t.time} • ${t.category} • ${t.id}</div>
+            </div>
             ${t.status === 'ACTIVE'
               ? `<button class="btn btn-sm btn-danger" onclick="Modal.confirm('ยกเลิกรายการเงินออม', 'ยืนยันยกเลิกรายการ ${t.id} จำนวน ${Utils.formatTHB(t.amountSatang)}?', () => SavingsEngine.cancelTransaction('${t.id}'))">ยกเลิก</button>`
               : `<button class="btn btn-sm" onclick="SavingsEngine.restoreTransaction('${t.id}')">กู้คืน</button>`}
@@ -1954,6 +2000,9 @@
         LadderEngine.build();
         this.refreshAll();
         SecurityVault.checkOnLoad();
+        PWAManager.init();
+        SmartDataGuard.run(false);
+        AutoBackupGuard.check();
 
         document.getElementById('btn-open-notifications').onclick = () => Modal.open('notif-modal');
         document.getElementById('btn-open-more').onclick = () => Modal.open('more-modal');
@@ -1961,6 +2010,124 @@
           ReportEngine.drawChart('dash-chart');
           ReportEngine.drawChart('report-chart');
         });
+      }
+    };
+
+    /* ============================================================
+       PWA INSTALL, SHORTCUTS & OFFLINE CACHE MANAGER
+       ============================================================ */
+    const PWAManager = {
+      deferredPrompt: null,
+      init() {
+        // Generate Dynamic Manifest via Blob (No External Files Required)
+        try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#10b981"/><path d="M96 42v108M124 64H82a20 20 0 0 0 0 40h28a20 20 0 0 1 0 40H68" stroke="#042f2e" stroke-width="14" stroke-linecap="round" fill="none"/></svg>`;
+          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+          const manifest = {
+            name: 'Automatic Savings Millionaire',
+            short_name: 'Auto Savings',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#0a0f1c',
+            theme_color: '#10b981',
+            icons: [
+              { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+          };
+          const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = URL.createObjectURL(mBlob);
+          document.head.appendChild(link);
+
+          // Register lightweight Offline-First Service Worker via Blob URL
+          if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            const swCode = `
+              const CACHE_NAME = 'asm-v11-5-offline';
+              self.addEventListener('install', (e) => {
+                self.skipWaiting();
+              });
+              self.addEventListener('activate', (e) => {
+                e.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (e) => {
+                if (e.request.method !== 'GET') return;
+                e.respondWith(
+                  caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
+                    return res;
+                  }).catch(() => cached))
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          }
+        } catch (_) {}
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          this.deferredPrompt = e;
+          const pill = document.getElementById('pwa-status-pill');
+          if (pill) pill.textContent = 'พร้อมติดตั้งเป็นแอป';
+        });
+
+        window.addEventListener('appinstalled', () => {
+          this.deferredPrompt = null;
+          const pill = document.getElementById('pwa-status-pill');
+          if (pill) pill.textContent = 'ติดตั้งเรียบร้อยแล้ว';
+          Utils.toast('ติดตั้งแอปและสร้างทางลัดสำเร็จ');
+        });
+      },
+      async promptInstall() {
+        if (this.deferredPrompt) {
+          this.deferredPrompt.prompt();
+          const { outcome } = await this.deferredPrompt.userChoice;
+          if (outcome === 'accepted') this.deferredPrompt = null;
+        } else {
+          Modal.open('pwa-guide-modal');
+        }
+      }
+    };
+
+    /* ============================================================
+       SMART DATA GUARD & AUTO-BACKUP REMINDER
+       ============================================================ */
+    const SmartDataGuard = {
+      run(showToast) {
+        const txs = DB.cache.transactions || [];
+        const ids = new Set();
+        let dupCount = 0;
+        let invalidCount = 0;
+        for (const t of txs) {
+          if (ids.has(t.id)) dupCount++;
+          ids.add(t.id);
+          if (!Number.isInteger(t.amountSatang) || t.amountSatang <= 0 || !t.date) invalidCount++;
+        }
+        const summary = `ตรวจสอบแล้ว ${txs.length} รายการ | ซ้ำซ้อน: ${dupCount} | ข้อมูลไม่สมบูรณ์: ${invalidCount}`;
+        const el = document.getElementById('data-guard-summary');
+        if (el) el.textContent = summary;
+        if (showToast) {
+          Utils.toast(dupCount === 0 && invalidCount === 0 ? 'ฐานข้อมูลสมบูรณ์ 100%' : summary);
+        }
+      }
+    };
+
+    const AutoBackupGuard = {
+      check() {
+        const last = DB.cache.settings.lastBackup;
+        const activeCount = SavingsEngine.getActiveTransactions().length;
+        if (activeCount === 0) return;
+        if (!last) {
+          NotificationCenter.push('แจ้งเตือนสำรองข้อมูล', 'คุณมีรายการออมจริงแล้ว แต่ยังไม่เคยสำรองข้อมูล JSON');
+          return;
+        }
+        const diffDays = Math.floor((Date.now() - new Date(last).getTime()) / 86400000);
+        if (diffDays >= 7) {
+          NotificationCenter.push('ถึงเวลาสำรองข้อมูล', `สำรองข้อมูลครั้งล่าสุดเมื่อ ${diffDays} วันที่แล้ว แนะนำให้ดาวน์โหลด JSON Backup`);
+        }
       }
     };
 
