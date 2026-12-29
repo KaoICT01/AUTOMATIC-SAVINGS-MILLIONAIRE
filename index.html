@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0a0f1c" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Auto Savings" />
   <title>Automatic Savings Millionaire</title>
   <style>
     /* ============================================================
@@ -598,6 +595,34 @@
       font-family: var(--font-mono);
       font-size: 0.84rem;
     }
+
+    /* Static Page Loading Overlay (No moving animation) */
+    .page-loader-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(10, 15, 28, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .page-loader-overlay.show {
+      display: flex;
+    }
+    .page-loader-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 28px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -611,6 +636,9 @@
       <span>Automatic Savings</span>
     </div>
     <div class="header-actions">
+      <button class="icon-btn" id="btn-refresh-app" aria-label="รีเฟรชข้อมูล" title="Refresh / Reload" onclick="App.reloadAll()">
+        <svg class="line-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
       <button class="icon-btn" id="btn-toggle-privacy" aria-label="ซ่อน/แสดงยอดเงิน" onclick="Privacy.toggle()">
         <svg class="line-icon" id="icon-privacy" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
@@ -625,6 +653,11 @@
   </header>
 
   <div class="toast-bar" id="toast-bar" role="status"></div>
+
+  <!-- STATIC PAGE LOADING OVERLAY -->
+  <div class="page-loader-overlay" id="page-loader" role="status" aria-live="polite">
+    <div class="page-loader-box">กำลังโหลดหน้าจอ...</div>
+  </div>
 
   <!-- MAIN CONTENT (9 PAGES) -->
   <main class="container">
@@ -679,23 +712,34 @@
           </div>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>หมุดหมายเป้าหมาย (Goal Milestones)</span>
+          <span class="pill" id="dash-next-milestone">ถัดไป 25%</span>
+        </div>
+        <div class="grid-4" id="dash-milestones-grid"></div>
+      </div>
     </section>
 
     <!-- PAGE 2: SAVING POS 2.2 -->
     <section id="page-pos" class="page-section">
       <div class="grid-2">
         <div class="card">
-          <div class="card-title">Saving POS 2.2</div>
+          <div class="card-title">
+            <span>Saving POS 2.2</span>
+            <span class="pill">Integer Satang</span>
+          </div>
           <div class="pos-display" id="pos-display">฿0</div>
           <div class="quick-grid">
-            <button class="btn" onclick="POS.addQuick(1)">+1</button>
-            <button class="btn" onclick="POS.addQuick(5)">+5</button>
-            <button class="btn" onclick="POS.addQuick(10)">+10</button>
-            <button class="btn" onclick="POS.addQuick(20)">+20</button>
-            <button class="btn" onclick="POS.addQuick(50)">+50</button>
-            <button class="btn" onclick="POS.addQuick(100)">+100</button>
-            <button class="btn" onclick="POS.addQuick(500)">+500</button>
-            <button class="btn" onclick="POS.addQuick(1000)">+1,000</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(1)">+1</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(5)">+5</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(10)">+10</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(20)">+20</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(50)">+50</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(100)">+100</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(500)">+500</button>
+            <button class="btn btn-sm" onclick="POS.addQuick(1000)">+1,000</button>
           </div>
           <div class="keypad-grid">
             <button class="key-btn" onclick="POS.press('1')">1</button>
@@ -709,29 +753,28 @@
             <button class="key-btn" onclick="POS.press('9')">9</button>
             <button class="key-btn" onclick="POS.clear()">C</button>
             <button class="key-btn" onclick="POS.press('0')">0</button>
-            <button class="key-btn" onclick="POS.backspace()">DEL</button>
+            <button class="key-btn" onclick="POS.backspace()">⌫</button>
           </div>
         </div>
+
         <div class="card">
-          <div class="card-title">รายละเอียดธุรกรรม</div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <label class="muted">หมวดหมู่การออม</label>
-            <select id="pos-category" class="select">
-              <option value="ออมประจำวัน">ออมประจำวัน</option>
-              <option value="ออมเสริมเป้าหมาย">ออมเสริมเป้าหมาย</option>
-              <option value="เงินทอน / เงินเหลือ">เงินทอน / เงินเหลือ</option>
-              <option value="โบนัสพิเศษ">โบนัสพิเศษ</option>
-            </select>
-            <label class="muted">รายละเอียดเพิ่มเติม</label>
-            <input type="text" id="pos-detail" class="input" placeholder="เช่น ออมเช้านี้ตามเป้าหมาย" />
-            <label class="muted">หมายเหตุ</label>
-            <textarea id="pos-note" class="textarea" rows="2" placeholder="บันทึกช่วยจำ (ถ้ามี)"></textarea>
-            <div style="display:flex; gap:10px; margin-top:8px;">
-              <button class="btn btn-primary btn-block" id="btn-pos-submit" onclick="POS.submit()">ยืนยันบันทึกเงินออม</button>
-              <button class="btn" onclick="POS.clear()">ล้างค่า</button>
-            </div>
+          <div class="card-title">รายละเอียดรายการออม</div>
+          <label class="muted">หมวดหมู่</label>
+          <select id="pos-category" class="select" style="margin:6px 0 12px 0;">
+            <option value="ออมประจำวัน">ออมประจำวัน</option>
+            <option value="เงินออมเพิ่มเติม">เงินออมเพิ่มเติม</option>
+            <option value="โบนัส/รายได้เสริม">โบนัส/รายได้เสริม</option>
+            <option value="เงินทอน/เศษเหรียญ">เงินทอน/เศษเหรียญ</option>
+          </select>
+          <label class="muted">รายละเอียด</label>
+          <input type="text" id="pos-detail" class="input" placeholder="เช่น ออมตามแผนประจำวัน" style="margin:6px 0 12px 0;" />
+          <label class="muted">หมายเหตุ (Note)</label>
+          <input type="text" id="pos-note" class="input" placeholder="บันทึกเพิ่มเติม (ถ้ามี)" style="margin:6px 0 14px 0;" />
+          <div style="display:flex; gap:10px; margin-bottom:14px;">
+            <button class="btn btn-primary btn-block" id="btn-pos-submit" onclick="POS.submit()">ยืนยันบันทึกเงินออม</button>
+            <button class="btn" onclick="POS.clear()">ล้างยอด</button>
           </div>
-          <div id="pos-receipt-container" style="margin-top:14px;"></div>
+          <div id="pos-receipt-container"></div>
         </div>
       </div>
     </section>
@@ -772,9 +815,10 @@
     <section id="page-mission" class="page-section">
       <div class="card">
         <div class="card-title">
-          <span>ภารกิจการออม (Missions)</span>
-          <span class="muted">ใช้ข้อมูลจริง • ไม่เพิ่มยอดเงินจริง</span>
+          <span id="mission-month-title">ภารกิจการออมประจำเดือน</span>
+          <span class="pill" id="mission-countdown-pill">เปลี่ยนอัตโนมัติเมื่อขึ้นเดือนใหม่</span>
         </div>
+        <div class="muted" style="margin-bottom:10px;">คำนวณจากธุรกรรมจริงของเดือนนี้เท่านั้น • เปลี่ยนชุดภารกิจอัตโนมัติทุกเดือน • ไม่เพิ่มยอดเงินจริง</div>
         <div id="mission-list"></div>
       </div>
     </section>
@@ -829,30 +873,34 @@
         <div class="card-title">เปรียบเทียบแผน (Plan Comparison)</div>
         <div id="plan-comparison-box"></div>
       </div>
+      <div class="card">
+        <div class="card-title">สรุปยอดออมรายเดือน (Monthly Breakdown)</div>
+        <div id="report-monthly-breakdown" class="muted">ยังไม่มีข้อมูลรายเดือน</div>
+      </div>
     </section>
 
     <!-- PAGE 8: SAVINGS HISTORY -->
     <section id="page-history" class="page-section">
       <div class="card">
-        <div class="card-title">ประวัติธุรกรรมการออม (Savings History)</div>
+        <div class="card-title">ประวัติการออม (Savings History)</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <input type="text" id="hist-search" class="input" style="flex:1; min-width:180px;" placeholder="ค้นหา ID / หมวดหมู่ / รายละเอียด" oninput="HistoryUI.render()" />
-          <select id="hist-filter" class="select" style="width:auto;" onchange="HistoryUI.render()">
+          <input type="text" id="hist-search" class="input" placeholder="ค้นหา ID, หมวดหมู่, รายละเอียด..." style="flex:1; min-width:180px;" oninput="HistoryUI.page=1; HistoryUI.render()" />
+          <select id="hist-filter" class="select" style="width:auto;" onchange="HistoryUI.page=1; HistoryUI.render()">
             <option value="ALL">ทั้งหมด</option>
             <option value="ACTIVE">ACTIVE</option>
             <option value="CANCELLED">CANCELLED</option>
           </select>
         </div>
         <div id="history-list"></div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
           <button class="btn btn-sm" onclick="HistoryUI.prevPage()">ก่อนหน้า</button>
-          <span class="muted" id="hist-page-info">หน้า 1</span>
+          <span class="muted" id="hist-page-info">หน้า 1 / 1</span>
           <button class="btn btn-sm" onclick="HistoryUI.nextPage()">ถัดไป</button>
         </div>
       </div>
       <div class="card">
-        <div class="card-title">Audit Log ล่าสุด</div>
-        <div id="audit-log-list" class="muted"></div>
+        <div class="card-title">บันทึกการตรวจสอบ (Audit Log)</div>
+        <div id="audit-log-list" class="muted">ยังไม่มีบันทึก Audit Log</div>
       </div>
     </section>
 
@@ -919,20 +967,6 @@
         </div>
 
         <div class="card">
-          <div class="card-title">
-            <span>ติดตั้งแอปและสร้างทางลัด (PWA)</span>
-            <span class="pill" id="pwa-status-pill">พร้อมใช้งาน Offline</span>
-          </div>
-          <div class="muted" style="margin-bottom:10px;">
-            ติดตั้งไว้บนหน้าจอหลักเพื่อเปิดใช้งานได้ทันทีเหมือนแอปมือถือ และทำงานได้แม้ไม่มีอินเทอร์เน็ต
-          </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn btn-primary" id="btn-pwa-install" onclick="PWAManager.promptInstall()">ติดตั้งแอป / สร้างทางลัดหน้าจอหลัก</button>
-            <button class="btn" onclick="Modal.open('pwa-guide-modal')">วิธีสร้างทางลัด (iOS / Android / PC)</button>
-          </div>
-        </div>
-
-        <div class="card">
           <div class="card-title">Smart Data Guard & สุขภาพข้อมูล</div>
           <div class="muted" id="data-guard-summary" style="margin-bottom:10px;">กำลังตรวจสอบความสอดคล้องของธุรกรรม...</div>
           <button class="btn btn-block" onclick="SmartDataGuard.run(true)">ตรวจสอบความถูกต้องของฐานข้อมูล</button>
@@ -978,29 +1012,7 @@
         <button class="btn" onclick="Modal.close('more-modal'); App.navigate('rank')">ระดับ (Rank & EXP)</button>
         <button class="btn" onclick="Modal.close('more-modal'); App.navigate('ai')">Local AI Insight</button>
         <button class="btn" onclick="Modal.close('more-modal'); App.navigate('report')">รายงาน & CSV</button>
-        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('settings')" style="grid-column: span 2;">ตั้งค่าระบบ / Backup / PWA</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PWA SHORTCUT GUIDE MODAL -->
-  <div class="modal-backdrop" id="pwa-guide-modal" onclick="if(event.target===this)Modal.close('pwa-guide-modal')">
-    <div class="modal-box">
-      <div class="card-title">
-        <span>วิธีสร้างทางลัดไว้บนหน้าจอหลัก</span>
-        <button class="btn btn-sm" onclick="Modal.close('pwa-guide-modal')">ปิด</button>
-      </div>
-      <div class="list-item" style="flex-direction:column; align-items:flex-start;">
-        <strong>iPhone / iPad (Safari)</strong>
-        <div class="muted">1. แตะปุ่ม "แชร์" (ไอคอนสี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่าง<br/>2. เลื่อนลงแล้วเลือก "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)<br/>3. แตะ "เพิ่ม" ที่มุมขวาบน</div>
-      </div>
-      <div class="list-item" style="flex-direction:column; align-items:flex-start;">
-        <strong>Android (Chrome)</strong>
-        <div class="muted">1. แตะปุ่ม "ติดตั้งแอป" ในหน้าตั้งค่า หรือแตะเมนู 3 จุดมุมขวาบน<br/>2. เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</div>
-      </div>
-      <div class="list-item" style="flex-direction:column; align-items:flex-start;">
-        <strong>Desktop (Chrome / Edge)</strong>
-        <div class="muted">1. คลิกไอคอน "ติดตั้ง" ด้านขวาของแถบที่อยู่ (Address Bar)<br/>2. ยืนยันเพื่อสร้างทางลัดบน Desktop</div>
+        <button class="btn" onclick="Modal.close('more-modal'); App.navigate('settings')" style="grid-column: span 2;">ตั้งค่าระบบ & Backup</button>
       </div>
     </div>
   </div>
@@ -1651,8 +1663,37 @@
         }
         return { exp, rank, nextRank, activeCount: active.length, savingDays: uniqueDates.length, balanceSatang };
       },
+      getMonthlyContext() {
+        const today = Utils.todayBangkok(); // YYYY-MM-DD
+        const ym = today.slice(0, 7);       // YYYY-MM
+        const [y, m, d] = today.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const daysLeft = Math.max(0, daysInMonth - d);
+        const monthLabel = new Date(y, m - 1, 1).toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+        const monthActive = SavingsEngine.getActiveTransactions().filter(t => (t.date || '').startsWith(ym));
+        const monthSavingDays = new Set(monthActive.map(t => t.date)).size;
+        const monthTotalSatang = monthActive.reduce((s, t) => s + Number(t.amountSatang || 0), 0);
+        return { ym, monthNum: m, daysInMonth, daysLeft, monthLabel, monthTxCount: monthActive.length, monthSavingDays, monthTotalSatang };
+      },
+      buildMonthlyMissions(ctx) {
+        const plan = PLANS[DB.cache.settings.planId] || PLANS.PLAN_A;
+        const baseMonthlyTarget = Math.round(plan.targetSatang / 12);
+        const isEven = ctx.monthNum % 2 === 0;
+        const bonusLabel = isEven ? 'BONUS STREAK: ออมต่อเนื่อง 10 วันในเดือนนี้' : 'SMART DISCIPLINE: ออมครบ 12 วันในเดือนนี้';
+        const bonusDone = isEven ? ctx.monthSavingDays >= 10 : ctx.monthSavingDays >= 12;
+
+        return [
+          { title: `DAILY SAVER (${ctx.monthLabel})`, desc: 'ออมเงินอย่างน้อย 1 รายการในเดือนนี้ (Calendar Day)', done: ctx.monthTxCount >= 1 },
+          { title: '7 DAYS CHALLENGE', desc: 'ออมเงินครบ 7 วันในเดือนนี้ (Eligible Saving Days)', done: ctx.monthSavingDays >= 7 },
+          { title: '15 DAYS CHALLENGE', desc: 'ออมเงินครบ 15 วันในเดือนนี้', done: ctx.monthSavingDays >= 15 },
+          { title: isEven ? 'SAVING BOOSTER (รอบเดือนคู่)' : 'SAVING BOOSTER (รอบเดือนคี่)', desc: `ออมจริงสะสมในเดือนนี้ครบ ${Utils.formatTHB(Math.round(baseMonthlyTarget * 0.25))}`, done: ctx.monthTotalSatang >= Math.round(baseMonthlyTarget * 0.25) },
+          { title: 'MONTHLY SAVING TARGET', desc: `พิชิตเป้าหมายประจำเดือน ${Utils.formatTHB(baseMonthlyTarget)}`, done: ctx.monthTotalSatang >= baseMonthlyTarget },
+          { title: bonusLabel, desc: 'ภารกิจพิเศษหมุนเวียนอัตโนมัติตามรอบเดือน', done: bonusDone },
+          { title: 'PERFECT MONTH', desc: 'ออมเงินครบ 20 วันขึ้นไปภายในเดือนนี้', done: ctx.monthSavingDays >= 20 }
+        ];
+      },
       render() {
-        const { exp, rank, nextRank, activeCount, savingDays, balanceSatang } = this.compute();
+        const { exp, rank, nextRank } = this.compute();
         document.getElementById('dash-rank-label').textContent = rank.name.split(' ')[0];
         document.getElementById('rank-current-name').textContent = rank.name;
         document.getElementById('rank-exp-text').textContent = `${exp.toLocaleString('th-TH')} EXP` + (nextRank ? ` (อีก ${nextRank.minExp - exp} EXP สู่ ${nextRank.name})` : ' (ระดับสูงสุด)');
@@ -1666,14 +1707,13 @@
           </div>
         `).join('');
 
-        const missions = [
-          { title: 'DAILY SAVER', desc: 'ออมเงินอย่างน้อย 1 รายการ (Calendar Day)', done: activeCount >= 1 },
-          { title: '7 DAYS CHALLENGE', desc: 'ออมเงินครบ 7 วัน (Eligible Saving Days)', done: savingDays >= 7 },
-          { title: '15 DAYS CHALLENGE', desc: 'ออมเงินครบ 15 วัน', done: savingDays >= 15 },
-          { title: 'SAVING BOOSTER', desc: 'มียอดออมจริงสะสมครบ 1,000 บาท', done: balanceSatang >= 100000 },
-          { title: 'MONTHLY SAVING TARGET', desc: 'ออมเงินครบ 20 วันในแผน', done: savingDays >= 20 },
-          { title: 'PERFECT MONTH', desc: 'ออมเงินครบ 30 วันต่อเนื่อง', done: savingDays >= 30 }
-        ];
+        const ctx = this.getMonthlyContext();
+        const titleEl = document.getElementById('mission-month-title');
+        if (titleEl) titleEl.textContent = `ภารกิจประจำเดือน ${ctx.monthLabel}`;
+        const pillEl = document.getElementById('mission-countdown-pill');
+        if (pillEl) pillEl.textContent = `เปลี่ยนรอบใหม่ในอีก ${ctx.daysLeft} วัน`;
+
+        const missions = this.buildMonthlyMissions(ctx);
         document.getElementById('mission-list').innerHTML = missions.map(m => `
           <div class="list-item">
             <div>
@@ -1740,16 +1780,43 @@
           <div class="list-item"><strong>PLAN A (100,000 บาท)</strong><span>คืบหน้า ${((total / PLANS.PLAN_A.targetSatang) * 100).toFixed(2)}%</span></div>
           <div class="list-item"><strong>PLAN B (1,000,000 บาท)</strong><span>คืบหน้า ${((total / PLANS.PLAN_B.targetSatang) * 100).toFixed(2)}%</span></div>
         `;
+
+        // Monthly Breakdown from real ACTIVE transactions
+        const byMonth = {};
+        active.forEach(t => {
+          const ym = (t.date || '').slice(0, 7);
+          if (!ym) return;
+          if (!byMonth[ym]) byMonth[ym] = { sum: 0, count: 0 };
+          byMonth[ym].sum += Number(t.amountSatang || 0);
+          byMonth[ym].count += 1;
+        });
+        const months = Object.keys(byMonth).sort().reverse();
+        const mbEl = document.getElementById('report-monthly-breakdown');
+        if (mbEl) {
+          mbEl.innerHTML = months.length ? months.map(ym => `
+            <div class="list-item">
+              <div><strong>${ym}</strong><div class="muted">${byMonth[ym].count} รายการ</div></div>
+              <strong class="text-success">${Utils.formatTHB(byMonth[ym].sum)}</strong>
+            </div>
+          `).join('') : '<div class="muted">ยังไม่มีข้อมูลรายเดือน</div>';
+        }
         this.drawChart('report-chart');
       },
       drawChart(canvasId) {
         const canvas = document.getElementById(canvasId);
-        if (!canvas) return;
+        if (!canvas || !canvas.parentElement) return;
         const rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = Math.max(280, rect.width);
-        canvas.height = Math.max(160, rect.height);
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(280, Math.round(rect.width * dpr));
+        canvas.height = Math.max(160, Math.round(rect.height * dpr));
+        canvas.style.width = `${Math.max(280, rect.width)}px`;
+        canvas.style.height = `${Math.max(160, rect.height)}px`;
         const ctx = canvas.getContext('2d');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const cw = Math.max(280, rect.width);
+        const ch = Math.max(160, rect.height);
+        ctx.clearRect(0, 0, cw, ch);
 
         const active = SavingsEngine.getActiveTransactions().slice().sort((a, b) => a.createdAt.localeCompare(b.createdAt));
         let running = 0;
@@ -1758,14 +1825,15 @@
 
         const maxVal = Math.max(...pts, 100);
         const pad = 24;
-        const w = canvas.width - pad * 2;
-        const h = canvas.height - pad * 2;
+        const w = cw - pad * 2;
+        const h = ch - pad * 2;
 
         ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#334155';
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(pad, pad);
-        ctx.lineTo(pad, canvas.height - pad);
-        ctx.lineTo(canvas.width - pad, canvas.height - pad);
+        ctx.lineTo(pad, ch - pad);
+        ctx.lineTo(cw - pad, ch - pad);
         ctx.stroke();
 
         ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#10b981';
@@ -1773,11 +1841,21 @@
         ctx.beginPath();
         pts.forEach((v, i) => {
           const x = pad + (pts.length === 1 ? w : (i / (pts.length - 1)) * w);
-          const y = canvas.height - pad - (v / maxVal) * h;
+          const y = ch - pad - (v / maxVal) * h;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
         ctx.stroke();
+
+        // Plot data points
+        ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent-2').trim() || '#38bdf8';
+        pts.forEach((v, i) => {
+          const x = pad + (pts.length === 1 ? w : (i / (pts.length - 1)) * w);
+          const y = ch - pad - (v / maxVal) * h;
+          ctx.beginPath();
+          ctx.arc(x, y, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
       },
       exportCSV() {
         const rows = [['ID', 'Date', 'Time', 'AmountTHB', 'Category', 'Detail', 'Note', 'Status']];
@@ -1956,16 +2034,45 @@
        MAIN APP CONTROLLER
        ============================================================ */
     const App = {
+      _loadTimer: null,
+      showLoader(text = 'กำลังโหลดหน้าจอ...') {
+        const el = document.getElementById('page-loader');
+        if (!el) return;
+        el.querySelector('.page-loader-box').textContent = text;
+        el.classList.add('show');
+      },
+      hideLoader() {
+        const el = document.getElementById('page-loader');
+        if (el) el.classList.remove('show');
+      },
       navigate(page) {
-        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-        document.getElementById(`page-${page}`).classList.add('active');
-        document.querySelectorAll('.nav-item[data-page]').forEach(b => {
-          b.classList.toggle('active', b.getAttribute('data-page') === page);
+        this.showLoader('กำลังโหลดหน้าจอ...');
+        clearTimeout(this._loadTimer);
+        this._loadTimer = setTimeout(() => {
+          document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+          document.getElementById(`page-${page}`).classList.add('active');
+          document.querySelectorAll('.nav-item[data-page]').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-page') === page);
+          });
+          if (page === 'report') ReportEngine.render();
+          if (page === 'dashboard') ReportEngine.drawChart('dash-chart');
+          if (page === 'calendar') CalendarUI.render();
+          window.scrollTo(0, 0);
+          this.hideLoader();
+        }, 180);
+      },
+      async reloadAll() {
+        this.showLoader('กำลังโหลดหน้าจอและรีเฟรชข้อมูล...');
+        await DB.loadAll();
+        LadderEngine.build();
+        this.refreshAll();
+        SmartDataGuard.run(false);
+        requestAnimationFrame(() => {
+          ReportEngine.drawChart('dash-chart');
+          ReportEngine.drawChart('report-chart');
+          this.hideLoader();
         });
-        if (page === 'report') ReportEngine.render();
-        if (page === 'dashboard') ReportEngine.drawChart('dash-chart');
-        if (page === 'calendar') CalendarUI.render();
-        window.scrollTo(0, 0);
+        Utils.toast('รีเฟรชข้อมูลและกราฟเรียบร้อยแล้ว');
       },
       refreshAll() {
         const plan = PLANS[DB.cache.settings.planId] || PLANS.PLAN_A;
@@ -1981,6 +2088,23 @@
         document.getElementById('dash-today-target').textContent = Utils.formatTHB(LadderEngine.getDayTarget(today));
         document.getElementById('dash-today-actual').textContent = Privacy.mask(Utils.formatTHB(SavingsEngine.getActualByDate(today)));
         document.getElementById('dash-remaining-days').textContent = remDays;
+
+        // Render Goal Milestones (25%, 50%, 75%, 100%)
+        const msPcts = [25, 50, 75, 100];
+        const nextMs = msPcts.find(m => pct < m);
+        const msBadge = document.getElementById('dash-next-milestone');
+        if (msBadge) msBadge.textContent = nextMs ? `ถัดไป ${nextMs}%` : 'สำเร็จครบ 100%';
+        const msGrid = document.getElementById('dash-milestones-grid');
+        if (msGrid) {
+          msGrid.innerHTML = msPcts.map(m => {
+            const targetM = Math.round(plan.targetSatang * (m / 100));
+            const reached = balance >= targetM;
+            return `<div class="stat-box" style="${reached ? 'border-color:var(--success);' : ''}">
+              <div class="stat-label">${m}% (${Utils.formatTHB(targetM)})</div>
+              <div class="stat-value ${reached ? 'text-success' : 'muted'}" style="font-size:0.95rem;">${reached ? 'สำเร็จแล้ว' : 'ยังไม่ถึง'}</div>
+            </div>`;
+          }).join('');
+        }
 
         MissionRankEngine.render();
         document.getElementById('dash-rank-label').textContent = `${StreakEngine.compute()} วัน`;
@@ -2000,9 +2124,24 @@
         LadderEngine.build();
         this.refreshAll();
         SecurityVault.checkOnLoad();
-        PWAManager.init();
         SmartDataGuard.run(false);
         AutoBackupGuard.check();
+
+        // Auto-detect new month for Monthly Missions rotation
+        const curYM = Utils.todayBangkok().slice(0, 7);
+        if (DB.cache.settings.lastMissionMonth && DB.cache.settings.lastMissionMonth !== curYM) {
+          NotificationCenter.push('ภารกิจเดือนใหม่เริ่มแล้ว', `ระบบได้เปลี่ยนชุดภารกิจอัตโนมัติสำหรับเดือน ${curYM}`);
+        }
+        if (DB.cache.settings.lastMissionMonth !== curYM) {
+          DB.cache.settings.lastMissionMonth = curYM;
+          await DB.putKV('settings', DB.cache.settings);
+        }
+
+        // Ensure charts render automatically after layout settles
+        requestAnimationFrame(() => {
+          ReportEngine.drawChart('dash-chart');
+          ReportEngine.drawChart('report-chart');
+        });
 
         document.getElementById('btn-open-notifications').onclick = () => Modal.open('notif-modal');
         document.getElementById('btn-open-more').onclick = () => Modal.open('more-modal');
@@ -2010,85 +2149,6 @@
           ReportEngine.drawChart('dash-chart');
           ReportEngine.drawChart('report-chart');
         });
-      }
-    };
-
-    /* ============================================================
-       PWA INSTALL, SHORTCUTS & OFFLINE CACHE MANAGER
-       ============================================================ */
-    const PWAManager = {
-      deferredPrompt: null,
-      init() {
-        // Generate Dynamic Manifest via Blob (No External Files Required)
-        try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#10b981"/><path d="M96 42v108M124 64H82a20 20 0 0 0 0 40h28a20 20 0 0 1 0 40H68" stroke="#042f2e" stroke-width="14" stroke-linecap="round" fill="none"/></svg>`;
-          const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-          const manifest = {
-            name: 'Automatic Savings Millionaire',
-            short_name: 'Auto Savings',
-            start_url: '.',
-            display: 'standalone',
-            background_color: '#0a0f1c',
-            theme_color: '#10b981',
-            icons: [
-              { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-              { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-            ]
-          };
-          const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-          link.href = URL.createObjectURL(mBlob);
-          document.head.appendChild(link);
-
-          // Register lightweight Offline-First Service Worker via Blob URL
-          if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-            const swCode = `
-              const CACHE_NAME = 'asm-v11-5-offline';
-              self.addEventListener('install', (e) => {
-                self.skipWaiting();
-              });
-              self.addEventListener('activate', (e) => {
-                e.waitUntil(self.clients.claim());
-              });
-              self.addEventListener('fetch', (e) => {
-                if (e.request.method !== 'GET') return;
-                e.respondWith(
-                  caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
-                    return res;
-                  }).catch(() => cached))
-                );
-              });
-            `;
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-          }
-        } catch (_) {}
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          this.deferredPrompt = e;
-          const pill = document.getElementById('pwa-status-pill');
-          if (pill) pill.textContent = 'พร้อมติดตั้งเป็นแอป';
-        });
-
-        window.addEventListener('appinstalled', () => {
-          this.deferredPrompt = null;
-          const pill = document.getElementById('pwa-status-pill');
-          if (pill) pill.textContent = 'ติดตั้งเรียบร้อยแล้ว';
-          Utils.toast('ติดตั้งแอปและสร้างทางลัดสำเร็จ');
-        });
-      },
-      async promptInstall() {
-        if (this.deferredPrompt) {
-          this.deferredPrompt.prompt();
-          const { outcome } = await this.deferredPrompt.userChoice;
-          if (outcome === 'accepted') this.deferredPrompt = null;
-        } else {
-          Modal.open('pwa-guide-modal');
-        }
       }
     };
 
