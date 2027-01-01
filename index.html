@@ -1063,7 +1063,7 @@
           <div class="muted" id="data-guard-summary" style="margin-bottom:10px;">กำลังตรวจสอบความสอดคล้องของธุรกรรม...</div>
           <button class="btn btn-block" onclick="SmartDataGuard.run(true)">ตรวจสอบความถูกต้องของฐานข้อมูล</button>
           <div class="muted" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.8rem;">
-            เวอร์ชันระบบ: <strong>23.8SmastAiPro 2027</strong>
+            เวอร์ชันระบบ: <strong>30 AiITPro 2027</strong>
           </div>
         </div>
       </div>
@@ -1103,11 +1103,7 @@
         <button class="btn btn-sm" onclick="Modal.close('more-modal')">ปิด</button>
       </div>
       <div class="menu-grid">
-        <button class="menu-tile" onclick="Modal.close('more-modal'); App.reloadAll()">
-          <svg class="line-icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          <span>รีเฟรชหน้าจอ</span>
-        </button>
-        <button class="menu-tile" onclick="Privacy.toggle()">
+        <button class="menu-tile" style="grid-column: span 2;" onclick="Privacy.toggle()">
           <svg class="line-icon" id="icon-privacy" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           <span>ซ่อน/แสดงยอดเงิน</span>
         </button>
@@ -2417,7 +2413,7 @@
           if (page === 'calendar') CalendarUI.render();
           window.scrollTo(0, 0);
           this.hideLoader();
-        }, 180);
+        }, 60);
       },
       async reloadAll() {
         const txCount = (DB.cache.transactions || []).length;
@@ -2429,11 +2425,11 @@
         const loadSec = (loadMs / 1000).toFixed(1);
 
         let remainingMs = loadMs;
-        this.showLoader(`กำลังโหลดเวอร์ชั่น 23.8SmastAiPro 2027... (${loadSec} วินาที • ข้อมูล ${totalItems} รายการ)`);
+        this.showLoader(`กำลังโหลดเวอร์ชั่น 30 AiITPro 2027... (${loadSec} วินาที • ข้อมูล ${totalItems} รายการ)`);
         const timer = setInterval(() => {
           remainingMs = Math.max(0, remainingMs - 200);
           const leftSec = (remainingMs / 1000).toFixed(1);
-          this.showLoader(`กำลังโหลดเวอร์ชั่น 23.8SmastAiPro 2027... เหลือ ${leftSec} วินาที (ข้อมูล ${totalItems} รายการ)`);
+          this.showLoader(`กำลังโหลดเวอร์ชั่น 30 AiITPro 2027... เหลือ ${leftSec} วินาที (ข้อมูล ${totalItems} รายการ)`);
         }, 200);
 
         await DB.loadAll();
@@ -2443,14 +2439,14 @@
 
         setTimeout(() => {
           clearInterval(timer);
-          document.documentElement.setAttribute('data-ui-edition', '23.8SmastAiPro');
-          localStorage.setItem('ASM_UI_EDITION', '23.8SmastAiPro 2027');
+          document.documentElement.setAttribute('data-ui-edition', '30AiITPro');
+          localStorage.setItem('ASM_UI_EDITION', '30 AiITPro 2027');
           requestAnimationFrame(() => {
             ReportEngine.drawChart('dash-chart');
             ReportEngine.drawChart('report-chart');
             this.hideLoader();
           });
-          Utils.toast(`โหลดเวอร์ชั่น 23.8SmastAiPro 2027 สำเร็จ (${loadSec} วินาที)`);
+          Utils.toast(`โหลดเวอร์ชั่น 30 AiITPro 2027 สำเร็จ (${loadSec} วินาที)`);
         }, loadMs);
       },
       refreshAll() {
