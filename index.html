@@ -1063,7 +1063,7 @@
           <div class="muted" id="data-guard-summary" style="margin-bottom:10px;">กำลังตรวจสอบความสอดคล้องของธุรกรรม...</div>
           <button class="btn btn-block" onclick="SmartDataGuard.run(true)">ตรวจสอบความถูกต้องของฐานข้อมูล</button>
           <div class="muted" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:0.8rem;">
-            เวอร์ชันระบบ: <strong>23.2 SmastAiPro 2027</strong>
+            เวอร์ชันระบบ: <strong>23.4SmastAiPro 2027</strong>
           </div>
         </div>
       </div>
@@ -2420,17 +2420,36 @@
         }, 180);
       },
       async reloadAll() {
-        this.showLoader('กำลังโหลดหน้าจอและรีเฟรชข้อมูล...');
+        const txCount = (DB.cache.transactions || []).length;
+        const auditCount = (DB.cache.auditLogs || []).length;
+        const notifCount = (DB.cache.notifications || []).length;
+        const totalItems = txCount + auditCount + notifCount;
+        // คำนวณเวลาโหลดตามปริมาณข้อมูลจริงในแอป (ยิ่งข้อมูลมาก ยิ่งใช้เวลานานขึ้น)
+        const loadMs = Math.min(12000, 1200 + (totalItems * 80));
+        const loadSec = (loadMs / 1000).toFixed(1);
+
+        let remainingMs = loadMs;
+        this.showLoader(`กำลังโหลดเวอร์ชั่น 23.4SmastAiPro 2027... (${loadSec} วินาที • ข้อมูล ${totalItems} รายการ)`);
+        const timer = setInterval(() => {
+          remainingMs = Math.max(0, remainingMs - 200);
+          const leftSec = (remainingMs / 1000).toFixed(1);
+          this.showLoader(`กำลังโหลดเวอร์ชั่น 23.4SmastAiPro 2027... เหลือ ${leftSec} วินาที (ข้อมูล ${totalItems} รายการ)`);
+        }, 200);
+
         await DB.loadAll();
         LadderEngine.build();
         this.refreshAll();
         SmartDataGuard.run(false);
-        requestAnimationFrame(() => {
-          ReportEngine.drawChart('dash-chart');
-          ReportEngine.drawChart('report-chart');
-          this.hideLoader();
-        });
-        Utils.toast('รีเฟรชข้อมูลและกราฟเรียบร้อยแล้ว');
+
+        setTimeout(() => {
+          clearInterval(timer);
+          requestAnimationFrame(() => {
+            ReportEngine.drawChart('dash-chart');
+            ReportEngine.drawChart('report-chart');
+            this.hideLoader();
+          });
+          Utils.toast(`โหลดเวอร์ชั่น 23.4SmastAiPro 2027 สำเร็จ (${loadSec} วินาที)`);
+        }, loadMs);
       },
       refreshAll() {
         const plan = PLANS[DB.cache.settings.planId] || PLANS.PLAN_A;
